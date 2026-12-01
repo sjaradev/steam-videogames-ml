@@ -74,11 +74,24 @@ La salida se guarda en `data/`, `artifacts/` y `results/`. Los archivos `results
 uvicorn api.main:app --host 127.0.0.1 --port 8000
 ```
 
-Abrir en el navegador:
-- Interfaz básica: http://127.0.0.1:8000/ui
-- Documentación OpenAPI: http://127.0.0.1:8000/docs
+Abrir [el explorador](http://127.0.0.1:8000/ui) o la [documentación OpenAPI](http://127.0.0.1:8000/docs).
 
-La interfaz web contiene exploración de las doce tipologías, lista completa de tags seleccionables, predicción con tags, búsqueda de juegos, opción de ocultar contenido adulto en resultados de búsqueda, mapa PCA estático y monitoreo de consultas (ver capturas en `docs/ui_busqueda.png` y `docs/ui_clasificar.png`). Endpoints disponibles: `GET /health`, `/tags`, `/clusters`, `/profiles`, `/games?query=...`, `/metrics`, `/monitor`, `/map.png`, `/ui` y `POST /predict`.
+- Buscar por nombre y combinar filtros de género, tipología, etiquetas, año, moneda y precio, disponibilidad y reseñas. El filtro de contenido adulto se aplica por defecto a todas las vistas del catálogo.
+- Abrir el detalle de un juego y elegir **Ver similares**. Jaccard o coseno puntúan la coincidencia sobre los 150 tags binarios del modelo. La interfaz muestra las etiquetas compartidas. El comparador usa el mismo cálculo y conserva hasta tres juegos en el navegador.
+- Explorar el mapa PCA, filtrar por tipología y localizar un juego aunque esté fuera de la muestra. La tabla permite consultar los puntos y abrir el detalle de un juego con teclado.
+- Explorar perfiles de las doce tipologías, clasificar juegos por etiquetas y consultar la actividad de clasificación. Las capturas en `docs/` corresponden a la interfaz de la Semana 6.
+
+La API carga los metadatos del CSV original, el índice, los vectores preparados y los artefactos al iniciar. Las coordenadas se calculan una sola vez por proceso con las dos primeras componentes del PCA ajustado con entrenamiento. Reiniciar la API tras regenerar los datos o los artefactos. El mapa interactivo devuelve una muestra reproducible de hasta 2.500 juegos por defecto. La proyección sirve para explorar visualmente el catálogo. La similitud se calcula sobre los vectores de etiquetas.
+
+| Consulta | Ejemplo |
+|---|---|
+| Búsqueda paginada | `GET /games?q=portal&include_tags=Puzzle&year_min=2010&page=1&page_size=12` |
+| Opciones de filtro | `GET /games/facets` |
+| Detalle y similares | `GET /games/620` y `GET /games/620/similar?metric=jaccard&scope=same_cluster` |
+| Comparación | `GET /compare?ids=620&ids=400&metric=cosine` |
+| Mapa PCA | `GET /map/points?cluster_id=2&limit=500` y `GET /map/points/620` |
+
+La búsqueda avanzada devuelve `items`, `total`, `page`, `page_size` y `model_version`. Se pueden repetir `include_tags` o `exclude_tags` para combinar etiquetas. Los rangos y el orden por precio requieren una moneda. La búsqueda básica con `GET /games?query=portal` conserva `limit`, `offset` y su respuesta `matches`, `results` y `has_more` para el frontend alternativo. También están disponibles `/health`, `/tags`, `/clusters`, `/profiles`, `/metrics`, `/monitor`, `/map.png` y `POST /predict`.
 
 El monitoreo local registra consultas en SQLite. **No hay autenticación, HTTPS, detección PSI, reentrenamiento protegido ni escalado productivo**; no exponer este prototipo a Internet sin ampliar los controles.
 
@@ -88,14 +101,16 @@ El monitoreo local registra consultas en SQLite. **No hay autenticación, HTTPS,
 pytest -q
 ```
 
-Se comprueba carga del modelo, perfiles y vocabulario, búsqueda, frontend integrado, métricas, mapa, clasificación y validación de datos inválidos. Las pruebas no reemplazan los ensayos RNF de carga, seguridad y usabilidad.
+Se comprueba la carga del modelo, perfiles y vocabulario, búsqueda básica y avanzada, similitud, comparación, muestreo PCA, filtro de contenido adulto en rutas directas y clasificación. Los ensayos con usuarios y el escalado bajo carga requieren mediciones propias.
 
 ## Estructura
 
 ```
 app_dataset_20260907_20260918.csv Dataset original de Steam (187.115 registros)
-api/main.py                       Backend FastAPI
+api/main.py                       Backend FastAPI, clasificación y monitoreo
+api/catalog.py                    Búsqueda, similitud, comparador y datos del mapa
 frontend/index.html               Interfaz integrada accesible por /ui
+frontend/assets/                  Estilos y lógica de la interfaz integrada
 frontend/app.py                   Frontend Streamlit alternativo
 src/prepare.py                    Filtros, particiones y vocabulario
 src/eda.py                        Calidad de datos, outliers y visualizaciones

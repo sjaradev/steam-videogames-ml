@@ -5,10 +5,15 @@ import json,sqlite3,time
 import numpy as np
 import joblib
 from fastapi import FastAPI,HTTPException
+from fastapi.responses import FileResponse, HTMLResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel,Field
+from api.catalog import router as catalog_router, warm_catalog
 ROOT=Path(__file__).resolve().parents[1]
 MODEL=ROOT/'artifacts/kmeans.joblib';VOCAB=ROOT/'data/vocab.json';DB=ROOT/'artifacts/requests.sqlite'
 app=FastAPI(title='ACIF104 - Tipologías Steam',version='0.1')
+app.include_router(catalog_router)
+app.mount('/ui-assets', StaticFiles(directory=ROOT/'frontend/assets'), name='ui-assets')
 km=None;vocab=[]
 class Prediction(BaseModel):
     tags:list[str]=Field(min_length=1,max_length=20)
@@ -23,6 +28,7 @@ def startup():
     if MODEL.exists() and VOCAB.exists():
         km=joblib.load(MODEL);vocab=json.loads(VOCAB.read_text(encoding='utf-8'))
     init_db()
+    warm_catalog()
 
 @app.get('/health')
 def health():return {'status':'ok' if km is not None else 'no_model','model_loaded':km is not None}
@@ -54,15 +60,7 @@ def monitor():
     return {'calls':len(rows),'counts':dict(Counter(str(x[0]) for x in rows)),
         'mean_latency_ms':round(sum(x[1] for x in rows)/len(rows),3) if rows else None}
 
-# Endpoints de catálogo, perfiles de tipologías, métricas e interfaz web integrada.
-from fastapi.responses import FileResponse, HTMLResponse
-from fastapi import Query
-import pandas as pd
-import re
-import unicodedata
-from functools import lru_cache
-
-INDEX=ROOT/'data/catalog_index.csv';PROFILES=ROOT/'results/cluster_profiles.json';METRICS=ROOT/'results/metrics.json';MAP=ROOT/'results/figures/11_mapa_pca.png'
+PROFILES=ROOT/'results/cluster_profiles.json';METRICS=ROOT/'results/metrics.json';MAP=ROOT/'results/figures/11_mapa_pca.png'
 
 @app.get('/tags')
 def all_tags():
@@ -73,31 +71,6 @@ def all_tags():
 def profiles():
     if not PROFILES.exists():raise HTTPException(503,'Ejecutar el script build_catalog.')
     return json.loads(PROFILES.read_text(encoding='utf8'))
-
-def normalize_name(value):
-    value=unicodedata.normalize('NFKD',str(value).casefold())
-    return ' '.join(re.sub(r'[^\w\s]', ' ', ''.join(c for c in value if not unicodedata.combining(c))).split())
-
-@lru_cache(maxsize=1)
-def load_catalog(modified_ns):
-    d=pd.read_csv(INDEX).dropna(subset=['name'])
-    d['_search']=d.name.map(normalize_name)
-    return d
-
-@app.get('/games')
-def games(query:str=Query(min_length=1,max_length=100),limit:int=Query(default=20,ge=1,le=50),hide_adult:bool=False,offset:int=Query(default=0,ge=0)):
-    if not INDEX.exists():raise HTTPException(503,'Falta índice de juegos.')
-    q=normalize_name(query)
-    if not q:return {'matches':0,'results':[],'has_more':False}
-    d=load_catalog(INDEX.stat().st_mtime_ns)
-    mask=pd.Series(True,index=d.index)
-    for word in q.split():mask &= d['_search'].str.contains(word,regex=False,na=False)
-    d=d.loc[mask].copy()
-    if hide_adult:d=d[~d.adult_content]
-    d['_rank']=np.select([d['_search'].eq(q),d['_search'].str.startswith(q),d['_search'].str.contains(q,regex=False)],[0,1,2],default=3)
-    d=d.sort_values(['_rank','total_reviews','name'],ascending=[True,False,True])
-    page=d.iloc[offset:offset+limit].drop(columns=['_search','_rank'])
-    return {'matches':len(d),'results':page.to_dict('records'),'has_more':offset+limit<len(d)}
 
 @app.get('/metrics')
 def metrics():
