@@ -1,554 +1,646 @@
 [
   {
     "id": 0,
-    "name_provisional": "Strategy / Singleplayer / 2D",
-    "n_games": 6316,
-    "percentage": 7.64,
-    "tags": [
-      {
-        "tag": "Strategy",
-        "frequency_in_cluster": 0.819
-      },
-      {
-        "tag": "Singleplayer",
-        "frequency_in_cluster": 0.764
-      },
-      {
-        "tag": "2D",
-        "frequency_in_cluster": 0.592
-      },
-      {
-        "tag": "RPG",
-        "frequency_in_cluster": 0.554
-      },
-      {
-        "tag": "Turn-Based Strategy",
-        "frequency_in_cluster": 0.477
-      },
-      {
-        "tag": "Fantasy",
-        "frequency_in_cluster": 0.444
-      },
-      {
-        "tag": "Turn-Based Combat",
-        "frequency_in_cluster": 0.432
-      },
-      {
-        "tag": "Indie",
-        "frequency_in_cluster": 0.43
-      }
-    ],
-    "percent_free": 20.1,
-    "price_median_USD": 9.99,
-    "reviews_median": 71.0,
-    "positive_percentage_median": 82.4,
-    "year_median": 2023,
-    "adult_content_share": 2.8
-  },
-  {
-    "id": 1,
-    "name_provisional": "Casual / Singleplayer / Puzzle",
-    "n_games": 8058,
-    "percentage": 9.75,
+    "name_provisional": "Puzzle / Casual / Relaxing",
+    "n_games": 8140,
+    "percentage": 9.85,
     "tags": [
       {
         "tag": "Casual",
-        "frequency_in_cluster": 0.93
+        "frequency_in_cluster": 0.889
       },
       {
         "tag": "Singleplayer",
-        "frequency_in_cluster": 0.881
+        "frequency_in_cluster": 0.828
+      },
+      {
+        "tag": "Indie",
+        "frequency_in_cluster": 0.656
       },
       {
         "tag": "Puzzle",
-        "frequency_in_cluster": 0.696
-      },
-      {
-        "tag": "2D",
-        "frequency_in_cluster": 0.678
-      },
-      {
-        "tag": "Indie",
-        "frequency_in_cluster": 0.677
+        "frequency_in_cluster": 0.621
       },
       {
         "tag": "Relaxing",
-        "frequency_in_cluster": 0.595
+        "frequency_in_cluster": 0.579
+      },
+      {
+        "tag": "2D",
+        "frequency_in_cluster": 0.555
       },
       {
         "tag": "Cute",
-        "frequency_in_cluster": 0.505
+        "frequency_in_cluster": 0.474
       },
       {
         "tag": "Colorful",
-        "frequency_in_cluster": 0.487
+        "frequency_in_cluster": 0.467
       }
     ],
-    "percent_free": 18.7,
+    "percent_free": 21.0,
     "price_median_USD": 4.99,
-    "reviews_median": 38.0,
-    "positive_percentage_median": 88.8,
+    "reviews_median": 36.0,
+    "positive_percentage_median": 88.2,
     "year_median": 2023,
-    "adult_content_share": 2.4
+    "adult_content_share": 1.8
   },
   {
-    "id": 2,
-    "name_provisional": "Action / Shooter / First-Person",
-    "n_games": 4864,
-    "percentage": 5.89,
-    "tags": [
-      {
-        "tag": "Action",
-        "frequency_in_cluster": 0.967
-      },
-      {
-        "tag": "Shooter",
-        "frequency_in_cluster": 0.82
-      },
-      {
-        "tag": "First-Person",
-        "frequency_in_cluster": 0.741
-      },
-      {
-        "tag": "FPS",
-        "frequency_in_cluster": 0.74
-      },
-      {
-        "tag": "Singleplayer",
-        "frequency_in_cluster": 0.666
-      },
-      {
-        "tag": "3D",
-        "frequency_in_cluster": 0.476
-      },
-      {
-        "tag": "Indie",
-        "frequency_in_cluster": 0.407
-      },
-      {
-        "tag": "Multiplayer",
-        "frequency_in_cluster": 0.399
-      }
-    ],
-    "percent_free": 25.9,
-    "price_median_USD": 9.99,
-    "reviews_median": 86.0,
-    "positive_percentage_median": 76.5,
-    "year_median": 2022,
-    "adult_content_share": 5.1
-  },
-  {
-    "id": 3,
-    "name_provisional": "Action / Singleplayer / 2D",
-    "n_games": 4882,
-    "percentage": 5.91,
-    "tags": [
-      {
-        "tag": "Action",
-        "frequency_in_cluster": 0.94
-      },
-      {
-        "tag": "Singleplayer",
-        "frequency_in_cluster": 0.733
-      },
-      {
-        "tag": "2D",
-        "frequency_in_cluster": 0.725
-      },
-      {
-        "tag": "Arcade",
-        "frequency_in_cluster": 0.577
-      },
-      {
-        "tag": "Indie",
-        "frequency_in_cluster": 0.556
-      },
-      {
-        "tag": "Pixel Graphics",
-        "frequency_in_cluster": 0.514
-      },
-      {
-        "tag": "Bullet Hell",
-        "frequency_in_cluster": 0.493
-      },
-      {
-        "tag": "Top-Down",
-        "frequency_in_cluster": 0.443
-      }
-    ],
-    "percent_free": 16.2,
-    "price_median_USD": 5.99,
-    "reviews_median": 40.0,
-    "positive_percentage_median": 87.9,
-    "year_median": 2023,
-    "adult_content_share": 2.4
-  },
-  {
-    "id": 4,
-    "name_provisional": "Action / Adventure / Singleplayer",
-    "n_games": 5585,
-    "percentage": 6.76,
-    "tags": [
-      {
-        "tag": "Action",
-        "frequency_in_cluster": 0.809
-      },
-      {
-        "tag": "Adventure",
-        "frequency_in_cluster": 0.789
-      },
-      {
-        "tag": "Singleplayer",
-        "frequency_in_cluster": 0.691
-      },
-      {
-        "tag": "RPG",
-        "frequency_in_cluster": 0.673
-      },
-      {
-        "tag": "Action-Adventure",
-        "frequency_in_cluster": 0.493
-      },
-      {
-        "tag": "Action RPG",
-        "frequency_in_cluster": 0.476
-      },
-      {
-        "tag": "3D",
-        "frequency_in_cluster": 0.466
-      },
-      {
-        "tag": "Fantasy",
-        "frequency_in_cluster": 0.464
-      }
-    ],
-    "percent_free": 22.8,
-    "price_median_USD": 13.99,
-    "reviews_median": 88.0,
-    "positive_percentage_median": 77.8,
-    "year_median": 2023,
-    "adult_content_share": 7.8
-  },
-  {
-    "id": 5,
-    "name_provisional": "2D / Action / Platformer",
-    "n_games": 5638,
-    "percentage": 6.82,
-    "tags": [
-      {
-        "tag": "2D",
-        "frequency_in_cluster": 0.888
-      },
-      {
-        "tag": "Action",
-        "frequency_in_cluster": 0.808
-      },
-      {
-        "tag": "Platformer",
-        "frequency_in_cluster": 0.805
-      },
-      {
-        "tag": "Singleplayer",
-        "frequency_in_cluster": 0.776
-      },
-      {
-        "tag": "Adventure",
-        "frequency_in_cluster": 0.678
-      },
-      {
-        "tag": "Indie",
-        "frequency_in_cluster": 0.673
-      },
-      {
-        "tag": "2D Platformer",
-        "frequency_in_cluster": 0.648
-      },
-      {
-        "tag": "Pixel Graphics",
-        "frequency_in_cluster": 0.59
-      }
-    ],
-    "percent_free": 17.7,
-    "price_median_USD": 6.99,
-    "reviews_median": 42.0,
-    "positive_percentage_median": 87.5,
-    "year_median": 2022,
-    "adult_content_share": 2.8
-  },
-  {
-    "id": 6,
-    "name_provisional": "Sexual Content / Nudity / Singleplayer",
-    "n_games": 6447,
-    "percentage": 7.8,
+    "id": 1,
+    "name_provisional": "Sexual Content / Nudity / Hentai",
+    "n_games": 6021,
+    "percentage": 7.29,
     "tags": [
       {
         "tag": "Sexual Content",
-        "frequency_in_cluster": 0.979
+        "frequency_in_cluster": 0.981
       },
       {
         "tag": "Nudity",
-        "frequency_in_cluster": 0.931
+        "frequency_in_cluster": 0.945
       },
       {
         "tag": "Singleplayer",
-        "frequency_in_cluster": 0.837
+        "frequency_in_cluster": 0.785
       },
       {
         "tag": "Anime",
-        "frequency_in_cluster": 0.737
-      },
-      {
-        "tag": "Casual",
-        "frequency_in_cluster": 0.713
+        "frequency_in_cluster": 0.745
       },
       {
         "tag": "Hentai",
-        "frequency_in_cluster": 0.666
-      },
-      {
-        "tag": "Indie",
-        "frequency_in_cluster": 0.573
-      },
-      {
-        "tag": "Visual Novel",
-        "frequency_in_cluster": 0.549
-      }
-    ],
-    "percent_free": 6.0,
-    "price_median_USD": 6.99,
-    "reviews_median": 69.0,
-    "positive_percentage_median": 80.0,
-    "year_median": 2023,
-    "adult_content_share": 99.5
-  },
-  {
-    "id": 7,
-    "name_provisional": "Adventure / Horror / Singleplayer",
-    "n_games": 6998,
-    "percentage": 8.47,
-    "tags": [
-      {
-        "tag": "Adventure",
-        "frequency_in_cluster": 0.815
-      },
-      {
-        "tag": "Horror",
-        "frequency_in_cluster": 0.784
-      },
-      {
-        "tag": "Singleplayer",
-        "frequency_in_cluster": 0.781
-      },
-      {
-        "tag": "First-Person",
-        "frequency_in_cluster": 0.755
-      },
-      {
-        "tag": "Atmospheric",
-        "frequency_in_cluster": 0.709
-      },
-      {
-        "tag": "Exploration",
-        "frequency_in_cluster": 0.622
-      },
-      {
-        "tag": "Psychological Horror",
-        "frequency_in_cluster": 0.618
-      },
-      {
-        "tag": "Indie",
-        "frequency_in_cluster": 0.594
-      }
-    ],
-    "percent_free": 17.4,
-    "price_median_USD": 5.99,
-    "reviews_median": 56.0,
-    "positive_percentage_median": 80.8,
-    "year_median": 2024,
-    "adult_content_share": 4.1
-  },
-  {
-    "id": 8,
-    "name_provisional": "Simulation / Singleplayer / Casual",
-    "n_games": 6583,
-    "percentage": 7.97,
-    "tags": [
-      {
-        "tag": "Simulation",
-        "frequency_in_cluster": 0.923
-      },
-      {
-        "tag": "Singleplayer",
-        "frequency_in_cluster": 0.796
+        "frequency_in_cluster": 0.71
       },
       {
         "tag": "Casual",
-        "frequency_in_cluster": 0.558
+        "frequency_in_cluster": 0.69
+      },
+      {
+        "tag": "Indie",
+        "frequency_in_cluster": 0.601
+      },
+      {
+        "tag": "2D",
+        "frequency_in_cluster": 0.466
+      }
+    ],
+    "percent_free": 6.3,
+    "price_median_USD": 5.99,
+    "reviews_median": 65.0,
+    "positive_percentage_median": 79.0,
+    "year_median": 2023,
+    "adult_content_share": 100.0
+  },
+  {
+    "id": 2,
+    "name_provisional": "Simulation / Management / Building",
+    "n_games": 6833,
+    "percentage": 8.27,
+    "tags": [
+      {
+        "tag": "Simulation",
+        "frequency_in_cluster": 0.835
+      },
+      {
+        "tag": "Singleplayer",
+        "frequency_in_cluster": 0.713
       },
       {
         "tag": "Management",
-        "frequency_in_cluster": 0.554
+        "frequency_in_cluster": 0.571
+      },
+      {
+        "tag": "Casual",
+        "frequency_in_cluster": 0.498
       },
       {
         "tag": "Strategy",
-        "frequency_in_cluster": 0.497
+        "frequency_in_cluster": 0.492
       },
       {
         "tag": "Indie",
-        "frequency_in_cluster": 0.462
+        "frequency_in_cluster": 0.467
       },
       {
         "tag": "Building",
-        "frequency_in_cluster": 0.413
+        "frequency_in_cluster": 0.459
       },
       {
-        "tag": "3D",
-        "frequency_in_cluster": 0.412
+        "tag": "Sandbox",
+        "frequency_in_cluster": 0.431
       }
     ],
-    "percent_free": 15.5,
+    "percent_free": 14.5,
     "price_median_USD": 9.99,
-    "reviews_median": 89.0,
-    "positive_percentage_median": 78.0,
-    "year_median": 2024,
-    "adult_content_share": 2.3
+    "reviews_median": 93.0,
+    "positive_percentage_median": 76.9,
+    "year_median": 2023,
+    "adult_content_share": 1.7
   },
   {
-    "id": 9,
-    "name_provisional": "Indie / Casual / Action",
-    "n_games": 14866,
-    "percentage": 17.99,
+    "id": 3,
+    "name_provisional": "Horror / Psychological Horror / First-Person",
+    "n_games": 7361,
+    "percentage": 8.91,
     "tags": [
       {
-        "tag": "Indie",
-        "frequency_in_cluster": 0.753
-      },
-      {
-        "tag": "Casual",
-        "frequency_in_cluster": 0.448
-      },
-      {
-        "tag": "Action",
-        "frequency_in_cluster": 0.403
+        "tag": "Horror",
+        "frequency_in_cluster": 0.839
       },
       {
         "tag": "Adventure",
-        "frequency_in_cluster": 0.383
+        "frequency_in_cluster": 0.75
       },
-      {
-        "tag": "Simulation",
-        "frequency_in_cluster": 0.228
-      },
-      {
-        "tag": "Strategy",
-        "frequency_in_cluster": 0.206
-      },
-      {
-        "tag": "Free to Play",
-        "frequency_in_cluster": 0.156
-      },
-      {
-        "tag": "RPG",
-        "frequency_in_cluster": 0.152
-      }
-    ],
-    "percent_free": 21.2,
-    "price_median_USD": 4.99,
-    "reviews_median": 43.0,
-    "positive_percentage_median": 73.3,
-    "year_median": 2018,
-    "adult_content_share": 4.3
-  },
-  {
-    "id": 10,
-    "name_provisional": "Singleplayer / 3D / Casual",
-    "n_games": 6073,
-    "percentage": 7.35,
-    "tags": [
       {
         "tag": "Singleplayer",
-        "frequency_in_cluster": 0.668
+        "frequency_in_cluster": 0.736
       },
       {
-        "tag": "3D",
-        "frequency_in_cluster": 0.659
+        "tag": "First-Person",
+        "frequency_in_cluster": 0.673
       },
       {
-        "tag": "Casual",
-        "frequency_in_cluster": 0.653
+        "tag": "Psychological Horror",
+        "frequency_in_cluster": 0.648
       },
       {
-        "tag": "Action",
-        "frequency_in_cluster": 0.62
-      },
-      {
-        "tag": "Multiplayer",
-        "frequency_in_cluster": 0.538
+        "tag": "Atmospheric",
+        "frequency_in_cluster": 0.63
       },
       {
         "tag": "Indie",
-        "frequency_in_cluster": 0.486
+        "frequency_in_cluster": 0.612
+      },
+      {
+        "tag": "Exploration",
+        "frequency_in_cluster": 0.546
+      }
+    ],
+    "percent_free": 18.5,
+    "price_median_USD": 5.49,
+    "reviews_median": 56.0,
+    "positive_percentage_median": 80.0,
+    "year_median": 2024,
+    "adult_content_share": 4.8
+  },
+  {
+    "id": 4,
+    "name_provisional": "VR / Indie / Simulation",
+    "n_games": 2224,
+    "percentage": 2.69,
+    "tags": [
+      {
+        "tag": "VR",
+        "frequency_in_cluster": 1.0
+      },
+      {
+        "tag": "Indie",
+        "frequency_in_cluster": 0.646
+      },
+      {
+        "tag": "Casual",
+        "frequency_in_cluster": 0.467
+      },
+      {
+        "tag": "Action",
+        "frequency_in_cluster": 0.45
+      },
+      {
+        "tag": "Simulation",
+        "frequency_in_cluster": 0.412
+      },
+      {
+        "tag": "Adventure",
+        "frequency_in_cluster": 0.333
+      },
+      {
+        "tag": "Free to Play",
+        "frequency_in_cluster": 0.228
+      },
+      {
+        "tag": "Singleplayer",
+        "frequency_in_cluster": 0.225
+      }
+    ],
+    "percent_free": 33.9,
+    "price_median_USD": 9.99,
+    "reviews_median": 30.5,
+    "positive_percentage_median": 75.0,
+    "year_median": 2018,
+    "adult_content_share": 3.8
+  },
+  {
+    "id": 5,
+    "name_provisional": "RPG / Action RPG / Fantasy",
+    "n_games": 7026,
+    "percentage": 8.5,
+    "tags": [
+      {
+        "tag": "RPG",
+        "frequency_in_cluster": 0.791
+      },
+      {
+        "tag": "Singleplayer",
+        "frequency_in_cluster": 0.678
+      },
+      {
+        "tag": "Adventure",
+        "frequency_in_cluster": 0.661
+      },
+      {
+        "tag": "Action",
+        "frequency_in_cluster": 0.614
+      },
+      {
+        "tag": "Fantasy",
+        "frequency_in_cluster": 0.522
+      },
+      {
+        "tag": "Action RPG",
+        "frequency_in_cluster": 0.426
+      },
+      {
+        "tag": "Indie",
+        "frequency_in_cluster": 0.42
+      },
+      {
+        "tag": "Action-Adventure",
+        "frequency_in_cluster": 0.346
+      }
+    ],
+    "percent_free": 23.1,
+    "price_median_USD": 9.99,
+    "reviews_median": 72.0,
+    "positive_percentage_median": 80.0,
+    "year_median": 2023,
+    "adult_content_share": 6.5
+  },
+  {
+    "id": 6,
+    "name_provisional": "Indie / Casual / Action",
+    "n_games": 5192,
+    "percentage": 6.28,
+    "tags": [
+      {
+        "tag": "Indie",
+        "frequency_in_cluster": 0.913
+      },
+      {
+        "tag": "Casual",
+        "frequency_in_cluster": 0.6
+      },
+      {
+        "tag": "Action",
+        "frequency_in_cluster": 0.503
+      },
+      {
+        "tag": "Adventure",
+        "frequency_in_cluster": 0.435
+      },
+      {
+        "tag": "Strategy",
+        "frequency_in_cluster": 0.296
+      },
+      {
+        "tag": "Simulation",
+        "frequency_in_cluster": 0.235
+      },
+      {
+        "tag": "RPG",
+        "frequency_in_cluster": 0.186
+      },
+      {
+        "tag": "Free to Play",
+        "frequency_in_cluster": 0.159
+      }
+    ],
+    "percent_free": 21.5,
+    "price_median_USD": 4.99,
+    "reviews_median": 36.0,
+    "positive_percentage_median": 70.0,
+    "year_median": 2018,
+    "adult_content_share": 1.5
+  },
+  {
+    "id": 7,
+    "name_provisional": "Multiplayer / Racing / Sports",
+    "n_games": 6633,
+    "percentage": 8.03,
+    "tags": [
+      {
+        "tag": "Multiplayer",
+        "frequency_in_cluster": 0.619
+      },
+      {
+        "tag": "Action",
+        "frequency_in_cluster": 0.603
+      },
+      {
+        "tag": "Singleplayer",
+        "frequency_in_cluster": 0.563
+      },
+      {
+        "tag": "Casual",
+        "frequency_in_cluster": 0.541
+      },
+      {
+        "tag": "Indie",
+        "frequency_in_cluster": 0.501
+      },
+      {
+        "tag": "3D",
+        "frequency_in_cluster": 0.413
       },
       {
         "tag": "Arcade",
-        "frequency_in_cluster": 0.438
+        "frequency_in_cluster": 0.401
       },
       {
-        "tag": "Funny",
-        "frequency_in_cluster": 0.407
+        "tag": "PvP",
+        "frequency_in_cluster": 0.392
       }
     ],
-    "percent_free": 27.8,
+    "percent_free": 24.4,
+    "price_median_USD": 9.99,
+    "reviews_median": 56.0,
+    "positive_percentage_median": 80.4,
+    "year_median": 2022,
+    "adult_content_share": 2.2
+  },
+  {
+    "id": 8,
+    "name_provisional": "FPS / Shooter / Action",
+    "n_games": 5147,
+    "percentage": 6.23,
+    "tags": [
+      {
+        "tag": "Action",
+        "frequency_in_cluster": 0.95
+      },
+      {
+        "tag": "Shooter",
+        "frequency_in_cluster": 0.799
+      },
+      {
+        "tag": "FPS",
+        "frequency_in_cluster": 0.744
+      },
+      {
+        "tag": "First-Person",
+        "frequency_in_cluster": 0.668
+      },
+      {
+        "tag": "Singleplayer",
+        "frequency_in_cluster": 0.628
+      },
+      {
+        "tag": "Indie",
+        "frequency_in_cluster": 0.448
+      },
+      {
+        "tag": "3D",
+        "frequency_in_cluster": 0.447
+      },
+      {
+        "tag": "Adventure",
+        "frequency_in_cluster": 0.388
+      }
+    ],
+    "percent_free": 25.6,
+    "price_median_USD": 9.99,
+    "reviews_median": 83.0,
+    "positive_percentage_median": 75.3,
+    "year_median": 2022,
+    "adult_content_share": 5.2
+  },
+  {
+    "id": 9,
+    "name_provisional": "Platformer / 2D Platformer / Action",
+    "n_games": 6898,
+    "percentage": 8.35,
+    "tags": [
+      {
+        "tag": "Platformer",
+        "frequency_in_cluster": 0.899
+      },
+      {
+        "tag": "Action",
+        "frequency_in_cluster": 0.732
+      },
+      {
+        "tag": "Singleplayer",
+        "frequency_in_cluster": 0.723
+      },
+      {
+        "tag": "Indie",
+        "frequency_in_cluster": 0.68
+      },
+      {
+        "tag": "2D",
+        "frequency_in_cluster": 0.656
+      },
+      {
+        "tag": "Adventure",
+        "frequency_in_cluster": 0.651
+      },
+      {
+        "tag": "2D Platformer",
+        "frequency_in_cluster": 0.514
+      },
+      {
+        "tag": "Pixel Graphics",
+        "frequency_in_cluster": 0.434
+      }
+    ],
+    "percent_free": 18.9,
+    "price_median_USD": 5.99,
+    "reviews_median": 41.0,
+    "positive_percentage_median": 86.5,
+    "year_median": 2022,
+    "adult_content_share": 1.9
+  },
+  {
+    "id": 10,
+    "name_provisional": "Point & Click / Hidden Object / Adventure",
+    "n_games": 3645,
+    "percentage": 4.41,
+    "tags": [
+      {
+        "tag": "Adventure",
+        "frequency_in_cluster": 0.849
+      },
+      {
+        "tag": "Point & Click",
+        "frequency_in_cluster": 0.799
+      },
+      {
+        "tag": "Singleplayer",
+        "frequency_in_cluster": 0.685
+      },
+      {
+        "tag": "Puzzle",
+        "frequency_in_cluster": 0.647
+      },
+      {
+        "tag": "Casual",
+        "frequency_in_cluster": 0.578
+      },
+      {
+        "tag": "Indie",
+        "frequency_in_cluster": 0.523
+      },
+      {
+        "tag": "Story Rich",
+        "frequency_in_cluster": 0.478
+      },
+      {
+        "tag": "Hidden Object",
+        "frequency_in_cluster": 0.461
+      }
+    ],
+    "percent_free": 13.0,
     "price_median_USD": 7.99,
-    "reviews_median": 46.0,
-    "positive_percentage_median": 83.0,
-    "year_median": 2023,
+    "reviews_median": 69.0,
+    "positive_percentage_median": 85.4,
+    "year_median": 2021,
     "adult_content_share": 2.3
   },
   {
     "id": 11,
-    "name_provisional": "Story Rich / Singleplayer / Visual Novel",
-    "n_games": 6339,
-    "percentage": 7.67,
+    "name_provisional": "Bullet Hell / Shoot 'Em Up / Action",
+    "n_games": 5091,
+    "percentage": 6.16,
     "tags": [
       {
-        "tag": "Story Rich",
-        "frequency_in_cluster": 0.806
+        "tag": "Action",
+        "frequency_in_cluster": 0.924
       },
       {
         "tag": "Singleplayer",
-        "frequency_in_cluster": 0.768
-      },
-      {
-        "tag": "Visual Novel",
-        "frequency_in_cluster": 0.706
-      },
-      {
-        "tag": "Adventure",
-        "frequency_in_cluster": 0.689
+        "frequency_in_cluster": 0.676
       },
       {
         "tag": "2D",
-        "frequency_in_cluster": 0.621
-      },
-      {
-        "tag": "Multiple Endings",
-        "frequency_in_cluster": 0.504
+        "frequency_in_cluster": 0.6
       },
       {
         "tag": "Indie",
-        "frequency_in_cluster": 0.502
+        "frequency_in_cluster": 0.565
+      },
+      {
+        "tag": "Bullet Hell",
+        "frequency_in_cluster": 0.54
+      },
+      {
+        "tag": "Arcade",
+        "frequency_in_cluster": 0.511
+      },
+      {
+        "tag": "Shooter",
+        "frequency_in_cluster": 0.476
+      },
+      {
+        "tag": "Shoot 'Em Up",
+        "frequency_in_cluster": 0.437
+      }
+    ],
+    "percent_free": 16.4,
+    "price_median_USD": 5.99,
+    "reviews_median": 40.0,
+    "positive_percentage_median": 86.7,
+    "year_median": 2023,
+    "adult_content_share": 2.3
+  },
+  {
+    "id": 12,
+    "name_provisional": "Visual Novel / Story Rich / Multiple Endings",
+    "n_games": 6302,
+    "percentage": 7.63,
+    "tags": [
+      {
+        "tag": "Visual Novel",
+        "frequency_in_cluster": 0.822
+      },
+      {
+        "tag": "Singleplayer",
+        "frequency_in_cluster": 0.723
+      },
+      {
+        "tag": "Story Rich",
+        "frequency_in_cluster": 0.699
+      },
+      {
+        "tag": "Adventure",
+        "frequency_in_cluster": 0.606
       },
       {
         "tag": "Casual",
-        "frequency_in_cluster": 0.469
+        "frequency_in_cluster": 0.527
+      },
+      {
+        "tag": "Indie",
+        "frequency_in_cluster": 0.526
+      },
+      {
+        "tag": "Choices Matter",
+        "frequency_in_cluster": 0.518
+      },
+      {
+        "tag": "Multiple Endings",
+        "frequency_in_cluster": 0.518
       }
     ],
-    "percent_free": 20.5,
-    "price_median_USD": 9.99,
-    "reviews_median": 71.0,
-    "positive_percentage_median": 89.8,
+    "percent_free": 19.3,
+    "price_median_USD": 8.99,
+    "reviews_median": 66.0,
+    "positive_percentage_median": 88.2,
     "year_median": 2023,
-    "adult_content_share": 11.3
+    "adult_content_share": 24.8
+  },
+  {
+    "id": 13,
+    "name_provisional": "Strategy / Turn-Based Strategy / Turn-Based Tactics",
+    "n_games": 6136,
+    "percentage": 7.42,
+    "tags": [
+      {
+        "tag": "Strategy",
+        "frequency_in_cluster": 0.927
+      },
+      {
+        "tag": "Singleplayer",
+        "frequency_in_cluster": 0.68
+      },
+      {
+        "tag": "Turn-Based Strategy",
+        "frequency_in_cluster": 0.518
+      },
+      {
+        "tag": "2D",
+        "frequency_in_cluster": 0.466
+      },
+      {
+        "tag": "Turn-Based Tactics",
+        "frequency_in_cluster": 0.444
+      },
+      {
+        "tag": "Indie",
+        "frequency_in_cluster": 0.44
+      },
+      {
+        "tag": "RPG",
+        "frequency_in_cluster": 0.395
+      },
+      {
+        "tag": "Turn-Based Combat",
+        "frequency_in_cluster": 0.356
+      }
+    ],
+    "percent_free": 19.1,
+    "price_median_USD": 9.99,
+    "reviews_median": 80.0,
+    "positive_percentage_median": 81.2,
+    "year_median": 2023,
+    "adult_content_share": 2.1
   }
 ]

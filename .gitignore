@@ -4,9 +4,16 @@ __pycache__/
 *.pyc
 .pytest_cache/
 .env
-# El dataset original no se redistribuye
+# El dataset original no se redistribuye en data/ (la copia de la raíz es la de referencia)
 /data/steam_original.csv
 /data/steam.csv
 /data/app_dataset*.csv
 # Base de consultas local: contiene solo telemetría de pruebas
 /artifacts/*.sqlite
+# Registros del servidor: no se versionan
+*.log
+/artifacts/*.log
+# Modelos sustitutos pesados (60-130 MB): se regeneran con los scripts
+/artifacts/surrogate*.joblib
+# Sitio estático: lo genera GitHub Actions con src/build_static.py
+/site/
