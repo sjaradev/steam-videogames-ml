@@ -7,19 +7,54 @@ from api.main import app
 
 def test_health_and_profiles():
  with TestClient(app) as c:
-  assert c.get('/health').json()['model_loaded'] is True
-  assert len(c.get('/profiles').json()) == 12
+  health=c.get('/health').json()
+  assert health['model_loaded'] is True and health['model_version'].startswith('tfidf')
+  profiles=c.get('/profiles').json()
+  assert len(profiles) == len(c.get('/clusters').json()) >= 8
+  assert sum(p['n_games'] for p in profiles) == 82649
   assert len(c.get('/tags').json()['tags']) == 150
 
-def test_prediction_and_validation():
+def test_prediction_explanation_and_validation():
  with TestClient(app) as c:
   response=c.post('/predict',json={'tags':['Action','FPS','Shooter']})
   assert response.status_code == 200
   payload=response.json()
-  assert 0<=payload['cluster']<12
-  assert payload['distance_to_centroid']>=0
+  k=len(c.get('/profiles').json())
+  assert 0<=payload['cluster']<k and payload['second_cluster']!=payload['cluster']
+  assert payload['distance_to_centroid']>=0 and payload['margin']>=0
+  # la explicación solo habla de tags presentes y la tipología asignada es la primera alternativa
+  assert {x['tag'] for x in payload['contributions']} <= {'Action','FPS','Shooter'}
+  assert payload['alternatives'][0]['cluster']==payload['cluster']
   assert c.post('/predict',json={'tags':['NOT_IN_VOCABULARY']}).status_code == 422
   assert c.post('/predict',json={'tags':[]}).status_code == 422
+  assert c.post('/predict',json={'tags':['Action']*21}).status_code == 422
+
+def test_explain_catalog_game_matches_catalog_cluster():
+ with TestClient(app) as c:
+  game=c.get('/games/620').json()
+  explanation=c.get('/explain/620').json()
+  assert explanation['cluster']==game['cluster']
+  assert all(x['tag'] in game['tags'] for x in explanation['contributions'])
+
+def test_admin_route_requires_token():
+ with TestClient(app) as c:
+  assert c.post('/admin/reload').status_code in (401,403)
+  assert c.post('/admin/reload',headers={'X-Admin-Token':'incorrecto'}).status_code in (401,403)
+
+def test_linear_rule_and_exact_shap_match_kmeans():
+ import joblib
+ from pathlib import Path
+ from src import tipologia as tp
+ root=Path(__file__).resolve().parents[1]
+ m=joblib.load(root/'artifacts/modelo_tfidf.joblib')
+ km=joblib.load(root/'artifacts/kmeans_tfidf.joblib')
+ X=np.load(root/'data/prepared.npz')['X_test'][:500].astype(float)
+ T=tp.transform(X,m['idf'])
+ assert (tp.scores(T,m['centers']).argmax(1)==km.predict(T)).all()
+ for row in T[:50]:
+  e=tp.explain(row,m['centers'],m['vocab'],top=200)
+  # suma de aportes + valor base = margen entre el grupo asignado y el segundo (propiedad de SHAP)
+  assert abs(sum(x['aporte'] for x in e['aportes'])+e['valor_base']-e['margen_puntaje'])<1e-3
 
 def test_search_interface_and_monitor():
  with TestClient(app) as c:
@@ -27,7 +62,8 @@ def test_search_interface_and_monitor():
   assert c.get('/ui').status_code==200
   assert c.get('/map.png').status_code==200
   assert c.get('/metrics').status_code==200
-  assert c.get('/monitor').status_code==200
+  monitor=c.get('/monitor').json()
+  assert {'calls','p95_latency_ms','ambiguous_pct','psi_clusters','psi_status'} <= set(monitor)
 
 def test_search_ranking_normalization_and_pagination():
  with TestClient(app) as c:

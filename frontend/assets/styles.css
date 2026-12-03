@@ -59,6 +59,17 @@ caption { text-align: left; font-weight: 650; }
 .legend span { white-space: nowrap; }
 .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; }
 #selection-status:empty { margin: 0; }
+.explanation .verdict { font-weight: 700; margin-top: 0; }
+.explanation .subtitle { font-weight: 650; margin: 12px 0 4px; }
+.warning { background: #fff4e0; border-left: 4px solid #a85c00; padding: 8px 10px; border-radius: 6px; }
+.bars { list-style: none; padding: 0; margin: 0; }
+.bars li { display: grid; grid-template-columns: minmax(80px, 1fr) minmax(60px, 1.6fr) 8.5em; gap: 8px; align-items: center; margin: 4px 0; font-size: .875rem; }
+.bar-track { background: #dce4ee; border-radius: 4px; height: 12px; overflow: hidden; }
+.bar { display: block; height: 100%; }
+.bar.pos { background: #1f6f8b; }
+.bar.neg { background: #c26a2b; }
+.bar-value { color: #425772; white-space: nowrap; }
+.alternatives { margin: 4px 0; padding-left: 22px; }
 @media (max-width: 620px) {
   body { padding: 14px; }
   .panel { padding: 16px; }

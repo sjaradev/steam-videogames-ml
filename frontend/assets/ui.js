@@ -31,7 +31,14 @@ export function setStatus(id, message = '') {
   el(id).textContent = message;
 }
 
+// En GitHub Pages no hay backend: data-mode="static" hace que las rutas se respondan en el navegador.
+export const staticMode = document.documentElement.dataset.mode === 'static';
+
 export async function request(path, params = null, options) {
+  if (staticMode) {
+    const api = await import('./static-api.js');
+    return api.handle(path, params, options);
+  }
   const response = await fetch(params ? `${path}?${new URLSearchParams(params)}` : path, options);
   if (!response.ok) {
     const body = await response.json().catch(() => ({}));

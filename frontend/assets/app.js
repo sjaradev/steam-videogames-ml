@@ -177,11 +177,53 @@ function profileContent() {
     node('p', 'Los nombres de las tipologías son provisionales. Las etiquetas resumen su frecuencia en el grupo.', 'muted'));
 }
 
+const signed = value => `${value > 0 ? '+' : '−'}${number(Math.abs(Math.round(value * 1000) / 1000))}`;
+
+// Muestra la tipología asignada, si es ambigua, las alternativas y el aporte de cada etiqueta.
+// Los aportes son valores SHAP exactos del margen entre el grupo asignado y el segundo más cercano.
+function explanationView(result) {
+  const box = node('div', '', 'explanation');
+  const name = result.name || profiles.find(p => p.id === result.cluster)?.name_provisional || '';
+  box.append(node('p', `${group(result.cluster)} · ${name}`, 'verdict'));
+  if (result.ambiguous) {
+    box.append(node('p', `Asignación ambigua: el juego queda casi a la misma distancia del ${group(result.second_cluster)} (${result.second_name}). Conviene revisar las dos tipologías.`, 'warning'));
+  }
+  const contributions = result.contributions || [];
+  if (contributions.length) {
+    box.append(node('p', `Etiquetas que más pesaron frente al ${group(result.second_cluster)}`, 'subtitle'));
+    const max = Math.max(...contributions.map(item => Math.abs(item.aporte)), 1e-9);
+    const list = node('ul', '', 'bars');
+    for (const item of contributions) {
+      const row = node('li');
+      const bar = node('span', '', `bar ${item.aporte >= 0 ? 'pos' : 'neg'}`);
+      bar.style.width = `${Math.max(4, 100 * Math.abs(item.aporte) / max)}%`;
+      const target = item.aporte >= 0 ? group(result.cluster) : group(result.second_cluster);
+      row.append(node('span', item.tag, 'bar-label'), node('span', '', 'bar-track'), node('span', `${signed(item.aporte)} · ${target}`, 'bar-value'));
+      row.children[1].append(bar);
+      list.append(row);
+    }
+    box.append(list);
+  }
+  if (result.alternatives?.length) {
+    box.append(node('p', 'Tipologías más cercanas', 'subtitle'));
+    const alt = node('ol', '', 'alternatives');
+    for (const item of result.alternatives) {
+      alt.append(node('li', `${group(item.cluster)} · ${item.nombre} · similitud ${percent(item.similitud_coseno)}`));
+    }
+    box.append(alt);
+  }
+  box.append(node('p', 'Azul: empuja hacia la tipología asignada. Naranjo: empuja hacia la segunda. Solo cuentan las etiquetas que el juego tiene.', 'hint'));
+  return box;
+}
+
 async function monitor() {
   try {
     const data = await request('/monitor');
-    const latency = data.mean_latency_ms == null ? '' : ` · Latencia media: ${number(data.mean_latency_ms)} ms`;
-    setStatus('monitor', `${number(data.calls)} clasificaciones registradas${latency}`);
+    const parts = [`${number(data.calls)} clasificaciones registradas${data.scope === 'navegador' ? ' en este navegador' : ''}`];
+    if (data.mean_latency_ms != null) parts.push(`latencia media ${number(data.mean_latency_ms)} ms (p95 ${number(data.p95_latency_ms)} ms)`);
+    if (data.ambiguous_pct != null) parts.push(`${number(data.ambiguous_pct)} % ambiguas`);
+    parts.push(data.psi_clusters == null ? `Deriva: ${data.psi_status}` : `Deriva de tipologías (PSI): ${number(data.psi_clusters)} · ${data.psi_status}`);
+    setStatus('monitor', parts.join(' · '));
   } catch (error) {
     setStatus('monitor', error.message);
   }
@@ -198,7 +240,7 @@ async function classify() {
     const result = await request('/predict', null, {
       method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({tags}),
     });
-    setStatus('prediction', `${group(result.cluster)} · Etiquetas frecuentes: ${result.cluster_top_tags.map(tag => tag.tag).join(', ')}.`);
+    el('prediction').replaceChildren(explanationView(result));
     el('cluster-profile').value = result.cluster;
     profileContent();
     monitor();
@@ -233,6 +275,12 @@ async function loadGame(appid, showSimilar) {
     if (profile) meta.append(node('p', 'Etiquetas más frecuentes de la tipología'),
       tagsList(profile.tags.map(tag => `${tag.tag} · ${percent(tag.frequency_in_cluster)}`)));
     meta.append(node('p', 'Etiquetas del juego'), tagsList(game.tags));
+    const why = node('details', '', 'why');
+    why.append(node('summary', '¿Por qué está en esta tipología?'));
+    meta.append(why);
+    request(`/explain/${game.appid}`, {hide_adult: hideAdult()}, {signal})
+      .then(result => { if (!signal.aborted) why.append(explanationView(result)); })
+      .catch(error => { if (!signal.aborted) why.append(node('p', error.message)); });
     el('game-actions').replaceChildren(comparisonButton(game),
       button('Ver similares', () => {
         if (el('similar-panel').hidden) location.hash = `game/${game.appid}/similar`;
