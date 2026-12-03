@@ -1,129 +1,162 @@
-# ACIF104 · Semana 6 · Grupo 11
+# ACIF104 · Semana 9 · Grupo 11
 
-**Mapa de tipologías de videojuegos de Steam**. Proyecto del Grupo 11 para ACIF104 (UNAB). Agrupamos los juegos de Steam según sus tags para descubrir tipologías más específicas que los géneros oficiales, y las mostramos en una aplicación web.
+**Mapa de tipologías de videojuegos de Steam**. Proyecto del Grupo 11 para ACIF104 (UNAB). Agrupamos los juegos de Steam según sus tags para descubrir tipologías más específicas que los géneros oficiales, y las mostramos en una aplicación web que explica cada clasificación.
+
+- Sitio publicado (versión estática): https://sjaradev.github.io/steam-videogames-ml/
+- Integrantes: Fernando Flores Tobar, Mario Toro Muñoz y Sergio Jara Astete.
+
+## Qué cambió en la fase 3
+
+| Tema | Fase 2 | Fase 3 |
+|---|---|---|
+| Modelo principal | K-Means binario, k = 12 | K-Means sobre TF-IDF normalizado (coseno), k = 14 elegido con Jaccard en validación |
+| Comparación | Redes con 10.000 juegos y 20 épocas | Todas las técnicas con 57.853 juegos; redes con parada temprana; se suman K-Modes y jerárquico con Jaccard |
+| Explicación | SHAP solo en el informe | Aporte SHAP exacto de cada tag en la interfaz (`/predict` y `/explain/{appid}`) |
+| Monitoreo | Conteo y latencia media | Latencia p95, asignaciones ambiguas y deriva de tipologías (PSI) |
+| Escalabilidad | Argumentada | Prueba de carga con hasta 100 usuarios concurrentes (`tests/prueba_carga.py`) |
+| Balanceo | 3 técnicas sobre 25.000 juegos | Línea base sin balanceo + 3 técnicas, con todo el conjunto de entrenamiento |
+| Repositorio | Versiones mínimas (`>=`), sustituto de 60 MB y registros versionados | Versiones exactas, sustitutos y registros fuera de Git (`.gitignore`) |
 
 ## Datos originales y reproducibilidad
 
-El CSV original está en la raíz del repositorio: `app_dataset_20260907_20260918.csv`. El SHA-256 utilizado para la ejecución del informe es:
+El CSV original está en la raíz del repositorio: `app_dataset_20260907_20260918.csv`. Su SHA-256 es:
 
-`45930a2ab0eefd8349ae2932ea56bcf0443da65ee632640d7fb467decfefb18d` *(completo; debe coincidir con el archivo de entrada)*.
+`45930a2ab0eefd8349ae2932ea56bcf0443da65ee632640d7fb467decfefb18d`
 
-Esquema confirmado (15 columnas): `appid, name, genres, positive_reviews, total_reviews, tags, coming_soon, release_date, release_date_raw, is_free, currency, initial_price, final_price, discount_percent, fetched_at`.
+Esquema (15 columnas): `appid, name, genres, positive_reviews, total_reviews, tags, coming_soon, release_date, release_date_raw, is_free, currency, initial_price, final_price, discount_percent, fetched_at`.
 
 - Archivo original: 187.115 registros.
-- Filtro: lanzados, al menos 10 reseñas y tags válidos del vocabulario entrenado.
-- Matriz final: 82.649 videojuegos × 150 tags binarios.
-- Partición por semilla 42: 57.853 entrenamiento; 12.397 validación; 12.399 prueba.
-- **No** se usan etiquetas de género como verdad de terreno; los nombres de grupos son provisionales.
+- Filtro: juegos lanzados, al menos 10 reseñas y tags válidos del vocabulario.
+- Matriz final: 82.649 videojuegos × 150 tags.
+- Partición con semilla 42: 57.853 entrenamiento; 12.397 validación; 12.399 prueba.
+- El vocabulario y el IDF se calculan solo con entrenamiento; k se elige con validación; prueba se usa una sola vez.
+- **No** se usan los géneros como verdad de terreno; los nombres de las tipologías son provisionales.
 
 ## Instalación
 
-Python 3.11 o superior; se ejecutó con Linux y PyTorch CPU (CUDA no disponible). En Windows:
+Python 3.13 (los resultados se generaron con esa versión; se requiere 3.11 o superior). Las versiones de `requirements.txt` son exactas para que los resultados y los modelos guardados se puedan reproducir.
+
+Windows (PowerShell):
 
 ```powershell
-py -m venv .venv
+py -3.13 -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-En Linux/macOS:
+Linux o macOS:
 
-```bash 
-python -m venv .venv
+```bash
+python3.13 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Las dependencias principales son pandas, numpy, scikit-learn, PyTorch, imbalanced-learn, SHAP, FastAPI, Uvicorn y matplotlib. El frontend HTML integrado no necesita Streamlit; la versión `frontend/app.py` es una alternativa opcional.
+No se necesita GPU: todo corre en CPU.
 
-## Reproducir resultados desde cero
+## Reproducir los resultados
 
-Ejecutar desde la raíz del proyecto:
+Desde la raíz del proyecto. Los pasos 1 a 3 son los de la fase 2 y dejan los datos y los modelos de referencia; los pasos 4 a 9 son los de la fase 3.
 
 ```bash
+# 1-3. Preparación, análisis exploratorio y modelos de la fase 2
 python -m src.prepare --csv app_dataset_20260907_20260918.csv --tags-column tags --reviews-column total_reviews --coming-soon-column coming_soon --id-column appid --n-tags 150 --min-reviews 10
 python -m src.eda --csv app_dataset_20260907_20260918.csv
 python -m src.experiment --k 12 --epochs 20 --max-train-dl 10000 --seed 42
-python -m src.evaluate_extra
-python -m src.refine
+
+# 4. Comparación de 6 técnicas clásicas y 3 redes con el mismo presupuesto de datos (≈ 20 min)
+python -m src.comparacion_fase3 --parte clasicos
+python -m src.comparacion_fase3 --parte redes
+python -m src.comparacion_fase3 --parte figuras
+
+# 5. Coocurrencia de tags, elección de k y modelo final TF-IDF + coseno
+python -m src.modelo_fase3 --parte coocurrencia
+python -m src.modelo_fase3 --parte seleccion_k
+python -m src.modelo_fase3 --parte final --k 14
+
+# 6. Clasificador sustituto con balanceo y explicaciones SHAP
+python -m src.modelo_fase3 --parte sustituto
+python -m src.modelo_fase3 --parte shap
+
+# 7. Catálogo y perfiles de las tipologías
 python -m src.build_catalog --csv app_dataset_20260907_20260918.csv
-python src/validez_tipologias.py --csv app_dataset_20260907_20260918.csv --out results/validez
-python src/figuras_validez.py --res results/validez --out results/figures
+
+# 8. Formulario para validar los nombres con personas externas
+python -m src.validacion_humana --parte formulario
+
+# 9. Sitio estático para GitHub Pages (carpeta site/)
+python -m src.build_static
 ```
 
-La salida se guarda en `data/`, `artifacts/` y `results/`. Los archivos `results/metrics.json`, `results/eda.json`, `results/refinement.json`, `results/extra.json`, `results/cluster_profiles.json` y sus figuras fueron generados con datos reales. Los artefactos del repositorio permiten además probar la API sin reentrenar.
+Las salidas quedan en `results/fase3/` (JSON con todas las métricas) y `results/figures/` (figuras 15 a 23). Los artefactos livianos del modelo (`artifacts/modelo_tfidf.joblib`, `artifacts/kmeans_tfidf.joblib`) están en el repositorio para probar la aplicación sin reentrenar. Los sustitutos (`artifacts/surrogate*.joblib`) pesan más de 60 MB y no se versionan: los crea el paso 6.
 
-**Detalles a tener presente:** el vocabulario se calcula solo en train; el jerárquico Ward se entrena con 1.800 juegos y se evalúa en observaciones nuevas mediante **aproximación al centroide**, pues el algoritmo no implementa `predict`. Las tres arquitecturas neuronales se entrenaron con **10.000** juegos durante 20 épocas, frente a 57.853 en los modelos clásicos; la comparación es exploratoria, no una igualdad estricta de presupuestos. Silueta, Davies-Bouldin y Calinski-Harabasz se comparan en la misma submuestra de 1.200 juegos del conjunto de prueba y en el espacio original de 150 tags. Las métricas de clasificación del modelo Random Forest sustituto **no miden exactitud de las tipologías**, sino concordancia con pseudoetiquetas K-Means. SHAP explica ese sustituto, no causalidad ni la función de decisión interna de K-Means.
+**Advertencias metodológicas.** Las métricas del bosque aleatorio sustituto miden cuánto reproduce la asignación de K-Means, no si las tipologías son correctas. El jerárquico (Ward y Jaccard) se entrena con 8.000 juegos porque su memoria crece con el cuadrado de las filas. SHAP global se calcula sobre el sustituto; la explicación de cada juego en la interfaz es exacta para el modelo principal porque su margen de decisión es lineal en los tags ponderados (ver `src/tipologia.py`).
 
-## Validez de los grupos
-
-`src/validez_tipologias.py` compara las tipologías contra una referencia nula y mide su coherencia con el índice de Jaccard en el conjunto de prueba. También evalúa K-Means sobre vectores TF-IDF normalizados (L2) y un modelo de pertenencia mixta (LDA). Tarda unos 4 minutos y deja sus resultados en `results/validez/`.
-
-| Agrupación | Jaccard dentro del grupo |
-|---|---|
-| Pares al azar | 0,109 |
-| Géneros de Steam | 0,144 |
-| Referencia nula (K-Means sobre tags permutados) | 0,148 |
-| K-Means binario (euclidiana) | 0,210 |
-| K-Means TF-IDF (coseno) | 0,206 |
-| LDA (tópico dominante) | 0,199 |
-
-## Aplicación web
+## Aplicación web (backend FastAPI)
 
 ```bash
 uvicorn api.main:app --host 127.0.0.1 --port 8000
 ```
 
-Abrir [el explorador](http://127.0.0.1:8000/ui) o la [documentación OpenAPI](http://127.0.0.1:8000/docs).
+- Interfaz: http://127.0.0.1:8000/ui
+- Documentación OpenAPI: http://127.0.0.1:8000/docs
 
-- Buscar por nombre y combinar filtros de género, tipología, etiquetas, año, moneda y precio, disponibilidad y reseñas. El filtro de contenido adulto se aplica por defecto a todas las vistas del catálogo.
-- Abrir el detalle de un juego y elegir **Ver similares**. Jaccard o coseno puntúan la coincidencia sobre los 150 tags binarios del modelo. La interfaz muestra las etiquetas compartidas. El comparador usa el mismo cálculo y conserva hasta tres juegos en el navegador.
-- Explorar el mapa PCA, filtrar por tipología y localizar un juego aunque esté fuera de la muestra. La tabla permite consultar los puntos y abrir el detalle de un juego con teclado.
-- Explorar perfiles de las doce tipologías, clasificar juegos por etiquetas y consultar la actividad de clasificación. Las capturas en `docs/` corresponden a la interfaz de la Semana 6.
+La interfaz permite buscar juegos con filtros, ver juegos similares, comparar hasta tres juegos, explorar las tipologías, clasificar un juego nuevo por sus tags y ver por qué quedó en esa tipología (aporte de cada tag, tipologías alternativas y aviso si la asignación es ambigua), un mapa interactivo y el monitoreo.
 
-La API carga los metadatos del CSV original, el índice, los vectores preparados y los artefactos al iniciar. Las coordenadas se calculan una sola vez por proceso con las dos primeras componentes del PCA ajustado con entrenamiento. Reiniciar la API tras regenerar los datos o los artefactos. El mapa interactivo devuelve una muestra reproducible de hasta 2.500 juegos por defecto. La proyección sirve para explorar visualmente el catálogo. La similitud se calcula sobre los vectores de etiquetas.
+Rutas principales: `GET /health`, `/tags`, `/clusters`, `/profiles`, `/games`, `/games/facets`, `/games/{appid}`, `/games/{appid}/similar`, `/compare`, `/explain/{appid}`, `/map/points`, `/metrics`, `/monitor`, `/ui` y `POST /predict`. `POST /admin/reload` recarga un modelo reentrenado y exige el encabezado `X-Admin-Token` con el valor de la variable de entorno `ACIF_ADMIN_TOKEN`.
 
-| Consulta | Ejemplo |
-|---|---|
-| Búsqueda paginada | `GET /games?q=portal&include_tags=Puzzle&year_min=2010&page=1&page_size=12` |
-| Opciones de filtro | `GET /games/facets` |
-| Detalle y similares | `GET /games/620` y `GET /games/620/similar?metric=jaccard&scope=same_cluster` |
-| Comparación | `GET /compare?ids=620&ids=400&metric=cosine` |
-| Mapa PCA | `GET /map/points?cluster_id=2&limit=500` y `GET /map/points/620` |
+El monitoreo registra en SQLite cada clasificación (tipología, distancia al centro, margen, si fue ambigua, número de tags, versión del modelo y latencia) y `/monitor` resume latencia media y p95, porcentaje de asignaciones ambiguas y el PSI de la distribución de tipologías frente a la del catálogo (estable < 0,10; revisar 0,10–0,25; alerta > 0,25).
 
-La búsqueda avanzada devuelve `items`, `total`, `page`, `page_size` y `model_version`. Se pueden repetir `include_tags` o `exclude_tags` para combinar etiquetas. Los rangos y el orden por precio requieren una moneda. La búsqueda básica con `GET /games?query=portal` conserva `limit`, `offset` y su respuesta `matches`, `results` y `has_more` para el frontend alternativo. También están disponibles `/health`, `/tags`, `/clusters`, `/profiles`, `/metrics`, `/monitor`, `/map.png` y `POST /predict`.
+Seguridad: las entradas se validan con Pydantic (1 a 20 tags del vocabulario; error 422 si no), no se guardan datos personales y la ruta administrativa exige token. Para exponer el backend a Internet hay que ponerlo detrás de HTTPS.
 
-El monitoreo local registra consultas en SQLite. **No hay autenticación, HTTPS, detección PSI, reentrenamiento protegido ni escalado productivo**; no exponer este prototipo a Internet sin ampliar los controles.
+## Versión estática en GitHub Pages
 
-## Pruebas automatizadas
+GitHub Pages solo sirve archivos y no puede ejecutar FastAPI. Por eso `src/build_static.py` exporta el catálogo, los perfiles y el modelo (14 centros × 150 tags y el IDF) a JSON, y `frontend/assets/static-api.js` responde las mismas rutas dentro del navegador. La interfaz es la misma; el monitoreo en esa versión queda guardado solo en el navegador de quien la usa.
+
+El flujo `.github/workflows/pages.yml` genera y publica el sitio en cada push que cambie el frontend o el modelo. Configuración única en GitHub: **Settings → Pages → Source: GitHub Actions**. Para publicar desde la rama `test`, agregarla en **Settings → Environments → github-pages → Deployment branches**.
+
+Para probar el sitio en local:
 
 ```bash
-pytest -q
+python -m src.build_static
+python -m http.server 8090 --directory site      # abrir http://127.0.0.1:8090/
 ```
 
-Se comprueba la carga del modelo, perfiles y vocabulario, búsqueda básica y avanzada, similitud, comparación, muestreo PCA, filtro de contenido adulto en rutas directas y clasificación. Los ensayos con usuarios y el escalado bajo carga requieren mediciones propias.
+## Pruebas
+
+```bash
+pytest -q                                          # 11 pruebas de la API y del modelo
+uvicorn api.main:app --port 8000 --workers 2       # en otra terminal, para la prueba de carga
+python tests/prueba_carga.py --url http://127.0.0.1:8000 --usuarios 1 10 25 50 100 --segundos 30
+```
+
+Las pruebas automáticas cubren carga del modelo, perfiles y vocabulario, clasificación y su explicación, validación de entradas, ruta administrativa sin token, búsqueda avanzada, similitud, comparador, mapa y filtro de contenido adulto. También comprueban que la regla de `src/tipologia.py` da la misma tipología que `KMeans.predict` y que la suma de los aportes SHAP más el valor base es igual al margen.
 
 ## Estructura
 
 ```
-app_dataset_20260907_20260918.csv Dataset original de Steam (187.115 registros)
-api/main.py                       Backend FastAPI, clasificación y monitoreo
-api/catalog.py                    Búsqueda, similitud, comparador y datos del mapa
-frontend/index.html               Interfaz integrada accesible por /ui
-frontend/assets/                  Estilos y lógica de la interfaz integrada
-frontend/app.py                   Frontend Streamlit alternativo
-src/prepare.py                    Filtros, particiones y vocabulario
-src/eda.py                        Calidad de datos, outliers y visualizaciones
-src/experiment.py                 ML clásico, autoencoders y balanceo del sustituto
-src/evaluate_extra.py             Sensibilidad, estabilidad y SHAP
-src/refine.py                     Ensayo adicional k=12 frente a k=15
-src/build_catalog.py              Perfiles y catálogo de consulta
-src/validez_tipologias.py         Referencia nula, Jaccard por tipología, TF-IDF y LDA
-src/figuras_validez.py            Figuras de la validez de los grupos
-tests/test_api.py                 Pruebas locales de API
-docs/                             Capturas de la interfaz web
-data/                             Catálogo indexado, vocabulario y matrices procesadas
-artifacts/                        Modelos y pesos entrenados
-results/                          Métricas, figuras (01 a 14), perfiles y validez
+app_dataset_20260907_20260918.csv  Dataset original de Steam (187.115 registros)
+api/main.py                        Backend FastAPI: clasificación, explicación, monitoreo y administración
+api/catalog.py                     Búsqueda avanzada, similares, comparador y mapa
+frontend/index.html                Interfaz (servida en /ui y en GitHub Pages)
+frontend/assets/                   app.js, map.js, ui.js, styles.css y static-api.js (modo estático)
+frontend/app.py                    Frontend Streamlit alternativo (opcional)
+src/prepare.py                     Filtros, particiones y vocabulario
+src/eda.py                         Calidad de datos, atípicos y visualizaciones
+src/experiment.py                  Modelos de la fase 2 y arquitectura de los autoencoders
+src/jaccard_utils.py               Jaccard dentro del grupo, referencia nula y distancias
+src/comparacion_fase3.py           Comparación de 9 técnicas con la misma tabla de métricas
+src/modelo_fase3.py                Coocurrencia, selección de k, modelo final, balanceo y SHAP
+src/tipologia.py                   Regla de asignación y explicación SHAP exacta del modelo principal
+src/build_catalog.py               Perfiles de las tipologías y catálogo de consulta
+src/build_static.py                Sitio estático para GitHub Pages
+src/validacion_humana.py           Formulario de validación y kappa de Fleiss
+src/validez_tipologias.py          Validez de la fase 2 (referencias nulas, TF-IDF y LDA)
+tests/test_api.py                  Pruebas automáticas
+tests/prueba_carga.py              Prueba de carga con usuarios concurrentes
+docs/                              Capturas de la interfaz y formulario de validación
+data/                              Catálogo indexado, vocabulario y matrices procesadas
+artifacts/                         Modelos entrenados
+results/                           Métricas (JSON), figuras 01 a 23 y perfiles
+.github/workflows/pages.yml        Publicación automática en GitHub Pages
 ```
-
