@@ -3,7 +3,7 @@
 Partes (ejecutar en este orden desde la raíz del repositorio):
     python -m src.modelo_fase3 --parte coocurrencia   # mapa de calor de los 20 tags más frecuentes
     python -m src.modelo_fase3 --parte seleccion_k    # k de 8 a 25 con Jaccard en VALIDACIÓN
-    python -m src.modelo_fase3 --parte final --k 12   # entrena y evalúa en PRUEBA el modelo elegido
+    python -m src.modelo_fase3 --parte final --k 14   # entrena y evalúa en PRUEBA el modelo elegido
     python -m src.modelo_fase3 --parte sustituto      # bosque aleatorio + 3 técnicas de balanceo + línea base
     python -m src.modelo_fase3 --parte shap           # SHAP global (sustituto) y dos casos locales (modelo)
 
@@ -124,7 +124,8 @@ def plot_k(chosen=14):
     fig, ax = p_.subplots(1, 2, figsize=(10, 3.6))
     ax[0].plot(df.k, df.jaccard_intra, marker='o', label='Tipologías (TF-IDF)')
     ax[0].plot(df.k, df.jaccard_nula, marker='s', ls='--', color='black', label='Referencia nula, mismo k')
-    ax[0].set_xlabel('k'); ax[0].set_ylabel('Jaccard dentro del grupo (validación)'); ax[0].legend(fontsize=8, loc='center right')
+    ax[0].set_xlabel('k'); ax[0].set_ylabel('Jaccard dentro del grupo (validación)')
+    ax[0].legend(fontsize=8, loc='lower center', bbox_to_anchor=(0.5, 1.02), ncol=2, frameon=False)
     ax[1].plot(df.k, df.ventaja_vs_nula, marker='o', color='#1f6f8b', label='Ventaja sobre la nula')
     ax[1].set_xlabel('k'); ax[1].set_ylabel('Jaccard real - Jaccard nulo')
     a2 = ax[1].twinx(); a2.plot(df.k, df.ari_min, marker='^', color='#c26a2b', label='ARI mínimo entre semillas')
@@ -133,7 +134,7 @@ def plot_k(chosen=14):
         a.set_xticks(df.k)
         a.axvline(chosen, color='gray', lw=.8, ls=':')
     h1, l1 = ax[1].get_legend_handles_labels(); h2, l2 = a2.get_legend_handles_labels()
-    ax[1].legend(h1 + h2, l1 + l2, fontsize=8, loc='upper left')
+    ax[1].legend(h1 + h2, l1 + l2, fontsize=8, loc='lower center', bbox_to_anchor=(0.5, 1.02), ncol=2, frameon=False)
     fig.tight_layout(); fig.savefig(FIG / '18_seleccion_k.png', dpi=180); p_.close(fig)
 
 
@@ -225,12 +226,21 @@ def final(k):
     for g in groups:
         print(g)
     # figura: Jaccard por tipología
+    plot_final_groups()
+
+
+def plot_final_groups():
+    """Figura de Jaccard por tipología (se puede rehacer desde modelo_final.json sin reentrenar)."""
+    from decimal import Decimal, ROUND_HALF_UP
+    res = json.loads((OUT / 'modelo_final.json').read_text(encoding='utf-8'))
+    k, base, wn = res['k'], res['jaccard_azar'], res['jaccard_nula']
+    fmt3 = lambda v: str(Decimal(str(v)).quantize(Decimal('0.001'), rounding=ROUND_HALF_UP))
     p_ = plt()
-    gs = sorted(groups, key=lambda g: g['jaccard'])
+    gs = sorted(res['grupos'], key=lambda g: g['jaccard'])
     fig, ax = p_.subplots(figsize=(8, .32 * k + 1.2))
     ax.barh([f"{g['id'] + 1}. {g['nombre']}" for g in gs], [g['jaccard'] for g in gs], color='#1f6f8b')
-    ax.axvline(base, ls=':', color='gray', label=f'Pares al azar ({base:.3f})')
-    ax.axvline(wn, ls='--', color='black', label=f'Referencia nula ({wn:.3f})')
+    ax.axvline(base, ls=':', color='gray', label=f'Pares al azar ({fmt3(base)})')
+    ax.axvline(wn, ls='--', color='black', label=f'Referencia nula ({fmt3(wn)})')
     ax.set_xlabel('Jaccard medio dentro del grupo (prueba)'); ax.legend(fontsize=8, loc='lower right')
     ax.tick_params(axis='y', labelsize=8)
     fig.tight_layout(); fig.savefig(FIG / '19_jaccard_tipologias_fase3.png', dpi=180); p_.close(fig)
@@ -288,13 +298,20 @@ def surrogate():
            'elegida_por_validacion': best[1], 'filas': rows,
            'aviso': 'Las métricas miden cuánto reproduce el sustituto la asignación de K-Means, no si la tipología es correcta.'}
     (OUT / 'balanceo_sustituto.json').write_text(json.dumps(res, ensure_ascii=False, indent=2), encoding='utf-8')
+    plot_surrogate()
+
+
+def plot_surrogate():
+    """Figura del balanceo del sustituto (se puede rehacer desde balanceo_sustituto.json sin reentrenar)."""
+    rows = json.loads((OUT / 'balanceo_sustituto.json').read_text(encoding='utf-8'))['filas']
     p_ = plt()
-    fig, ax = p_.subplots(figsize=(8, 3.2))
+    fig, ax = p_.subplots(figsize=(8, 3.4))
     names = [r['estrategia'] for r in rows][::-1]
     ax.barh(names, [r['f1_macro_test'] for r in rows][::-1], color='#1f6f8b', label='F1 macro (prueba)')
     ax.scatter([r['recall_min_test'] for r in rows][::-1], names, color='#c26a2b', zorder=3, label='Recall del grupo más difícil')
     lo = min(min(r['recall_min_test'] for r in rows), min(r['f1_macro_test'] for r in rows))
-    ax.set_xlim(lo - .03, 1); ax.legend(fontsize=8, loc='lower left'); ax.set_xlabel('Fidelidad al K-Means')
+    ax.set_xlim(lo - .03, 1); ax.set_xlabel('Fidelidad al K-Means')
+    ax.legend(fontsize=8, loc='lower center', bbox_to_anchor=(0.5, 1.02), ncol=2, frameon=False)
     fig.tight_layout(); fig.savefig(FIG / '20_balanceo_fase3.png', dpi=180); p_.close(fig)
 
 
@@ -377,9 +394,10 @@ def shap_analysis():
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
-    ap.add_argument('--parte', required=True, choices=['coocurrencia', 'seleccion_k', 'figura_k', 'final', 'sustituto', 'shap'])
-    ap.add_argument('--k', type=int, default=12)
+    ap.add_argument('--parte', required=True, choices=['coocurrencia', 'seleccion_k', 'figura_k', 'final', 'figura_final', 'sustituto', 'figura_sustituto', 'shap'])
+    ap.add_argument('--k', type=int, default=14)
     a = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     {'coocurrencia': cooccurrence, 'seleccion_k': select_k, 'figura_k': plot_k, 'final': lambda: final(a.k),
-     'sustituto': surrogate, 'shap': shap_analysis}[a.parte]()
+     'figura_final': plot_final_groups, 'sustituto': surrogate, 'figura_sustituto': plot_surrogate,
+     'shap': shap_analysis}[a.parte]()

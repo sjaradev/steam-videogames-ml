@@ -286,7 +286,7 @@ def figures():
         ax.text(v + .002, y, f'{v:.3f}', va='center', fontsize=8)
     ax.set_xlabel('Jaccard medio dentro del grupo (conjunto de prueba)')
     ax.set_xlim(0, max(vals) + .04)
-    ax.legend(fontsize=8, loc='lower right')
+    ax.legend(fontsize=8, loc='lower center', bbox_to_anchor=(0.5, 1.01), ncol=2, frameon=False)
     fig.tight_layout(); fig.savefig(fig_dir / '16_comparacion_fase3.png', dpi=180); plt.close(fig)
 
     fig, ax = plt.subplots(figsize=(7.5, 3.8))
