@@ -1,0 +1,279 @@
+{
+  "global_top20": [
+    {
+      "tag": "Platformer",
+      "media_abs": 0.04205,
+      "media_si_presente": 0.35847,
+      "media_si_ausente": 0.0092
+    },
+    {
+      "tag": "Visual Novel",
+      "media_abs": 0.02945,
+      "media_si_presente": 0.16081,
+      "media_si_ausente": 0.00682
+    },
+    {
+      "tag": "Action",
+      "media_abs": 0.02943,
+      "media_si_presente": 0.02444,
+      "media_si_ausente": 0.01686
+    },
+    {
+      "tag": "Nudity",
+      "media_abs": 0.02595,
+      "media_si_presente": 0.18418,
+      "media_si_ausente": 0.00615
+    },
+    {
+      "tag": "Horror",
+      "media_abs": 0.0252,
+      "media_si_presente": 0.12745,
+      "media_si_ausente": 0.00631
+    },
+    {
+      "tag": "Strategy",
+      "media_abs": 0.02458,
+      "media_si_presente": 0.04371,
+      "media_si_ausente": 0.00799
+    },
+    {
+      "tag": "Sexual Content",
+      "media_abs": 0.02269,
+      "media_si_presente": 0.14013,
+      "media_si_ausente": 0.00613
+    },
+    {
+      "tag": "Psychological Horror",
+      "media_abs": 0.02063,
+      "media_si_presente": 0.13907,
+      "media_si_ausente": 0.00346
+    },
+    {
+      "tag": "RPG",
+      "media_abs": 0.01975,
+      "media_si_presente": 0.0551,
+      "media_si_ausente": 0.00687
+    },
+    {
+      "tag": "Shooter",
+      "media_abs": 0.0195,
+      "media_si_presente": 0.10118,
+      "media_si_ausente": 0.00582
+    },
+    {
+      "tag": "FPS",
+      "media_abs": 0.01939,
+      "media_si_presente": 0.18317,
+      "media_si_ausente": 0.00423
+    },
+    {
+      "tag": "First-Person",
+      "media_abs": 0.01778,
+      "media_si_presente": 0.0481,
+      "media_si_ausente": 0.00392
+    },
+    {
+      "tag": "Relaxing",
+      "media_abs": 0.01769,
+      "media_si_presente": 0.06542,
+      "media_si_ausente": 0.00233
+    },
+    {
+      "tag": "Hentai",
+      "media_abs": 0.01719,
+      "media_si_presente": 0.19345,
+      "media_si_ausente": 0.00365
+    },
+    {
+      "tag": "Management",
+      "media_abs": 0.01704,
+      "media_si_presente": 0.17857,
+      "media_si_ausente": 0.00301
+    },
+    {
+      "tag": "Puzzle",
+      "media_abs": 0.016,
+      "media_si_presente": 0.03135,
+      "media_si_ausente": 0.00286
+    },
+    {
+      "tag": "Turn-Based Strategy",
+      "media_abs": 0.01308,
+      "media_si_presente": 0.12555,
+      "media_si_ausente": 0.00193
+    },
+    {
+      "tag": "Action RPG",
+      "media_abs": 0.01142,
+      "media_si_presente": 0.11611,
+      "media_si_ausente": 0.00165
+    },
+    {
+      "tag": "Bullet Hell",
+      "media_abs": 0.01072,
+      "media_si_presente": 0.21477,
+      "media_si_ausente": 0.00245
+    },
+    {
+      "tag": "Multiplayer",
+      "media_abs": 0.01069,
+      "media_si_presente": 0.03125,
+      "media_si_ausente": 0.00299
+    }
+  ],
+  "proporcion_aporte_tags_ausentes": 0.355,
+  "segundos_treeshap_400": 87.0,
+  "casos": [
+    {
+      "cluster": 1,
+      "segundo_cluster": 6,
+      "distancia": 0.7585357752754867,
+      "margen_distancia": 0.19961141238780333,
+      "margen_puntaje": 0.34266951085428826,
+      "valor_base": -0.09543405383195852,
+      "aportes": [
+        {
+          "tag": "Nudity",
+          "aporte": 0.32499
+        },
+        {
+          "tag": "Sexual Content",
+          "aporte": 0.31874
+        },
+        {
+          "tag": "Indie",
+          "aporte": -0.13086
+        },
+        {
+          "tag": "Casual",
+          "aporte": -0.0804
+        },
+        {
+          "tag": "Puzzle",
+          "aporte": 0.00564
+        }
+      ],
+      "alternativas": [
+        {
+          "cluster": 1,
+          "distancia": 0.7585,
+          "similitud_coseno": 0.6519
+        },
+        {
+          "cluster": 6,
+          "distancia": 0.9581,
+          "similitud_coseno": 0.3501
+        },
+        {
+          "cluster": 0,
+          "distancia": 0.9665,
+          "similitud_coseno": 0.3085
+        }
+      ],
+      "appid": 1174900,
+      "nombre": "MiMiMiShKa",
+      "tags": [
+        "Indie",
+        "Casual",
+        "Puzzle",
+        "Sexual Content",
+        "Nudity"
+      ],
+      "nombre_grupo": "Sexual Content / Nudity / Hentai",
+      "nombre_segundo": "Indie / Casual / Action",
+      "diferencia_max_con_shap_exact": 5.551115123125783e-17,
+      "ambigua": false
+    },
+    {
+      "cluster": 2,
+      "segundo_cluster": 13,
+      "distancia": 0.7375596204173868,
+      "margen_distancia": 0.24025686243563382,
+      "margen_puntaje": 0.41213088046881186,
+      "valor_base": -0.009263715201617923,
+      "aportes": [
+        {
+          "tag": "Management",
+          "aporte": 0.08745
+        },
+        {
+          "tag": "Building",
+          "aporte": 0.07763
+        },
+        {
+          "tag": "Sandbox",
+          "aporte": 0.06577
+        },
+        {
+          "tag": "Resource Management",
+          "aporte": 0.05977
+        },
+        {
+          "tag": "Simulation",
+          "aporte": 0.05102
+        },
+        {
+          "tag": "Crafting",
+          "aporte": 0.05029
+        },
+        {
+          "tag": "Base Building",
+          "aporte": 0.04402
+        },
+        {
+          "tag": "Strategy",
+          "aporte": -0.04354
+        },
+        {
+          "tag": "Open World",
+          "aporte": 0.02996
+        },
+        {
+          "tag": "Survival",
+          "aporte": 0.021
+        }
+      ],
+      "alternativas": [
+        {
+          "cluster": 2,
+          "distancia": 0.7376,
+          "similitud_coseno": 0.7077
+        },
+        {
+          "cluster": 13,
+          "distancia": 0.9778,
+          "similitud_coseno": 0.2884
+        },
+        {
+          "cluster": 7,
+          "distancia": 0.9792,
+          "similitud_coseno": 0.279
+        }
+      ],
+      "appid": 427520,
+      "nombre": "Factorio",
+      "tags": [
+        "Singleplayer",
+        "Indie",
+        "2D",
+        "Simulation",
+        "Strategy",
+        "Pixel Graphics",
+        "Multiplayer",
+        "Open World",
+        "Survival",
+        "Co-op",
+        "Sandbox",
+        "Management",
+        "Building",
+        "Resource Management",
+        "Crafting",
+        "Base Building"
+      ],
+      "nombre_grupo": "Simulation / Management / Building",
+      "nombre_segundo": "Strategy / Turn-Based Strategy / Turn-Based Tactics",
+      "diferencia_max_con_shap_exact": 2.421538447192062e-15,
+      "ambigua": false
+    }
+  ]
+}

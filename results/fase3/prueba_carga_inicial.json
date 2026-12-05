@@ -1,0 +1,151 @@
+{
+  "url": "http://127.0.0.1:8000",
+  "mezcla": "60 % predict, 30 % búsqueda, 10 % explicación",
+  "niveles": [
+    {
+      "usuarios": 1,
+      "segundos": 30.0,
+      "solicitudes": 609,
+      "por_segundo": 20.3,
+      "errores_pct": 0.0,
+      "p50_ms": 47.9,
+      "p95_ms": 63.8,
+      "p99_ms": 64.1,
+      "max_ms": 68.3,
+      "pct_bajo_1s": 100.0,
+      "por_tipo": {
+        "predict": {
+          "n": 381,
+          "p50_ms": 44.2,
+          "p95_ms": 48.1
+        },
+        "games": {
+          "n": 167,
+          "p50_ms": 59.9,
+          "p95_ms": 64.0
+        },
+        "explain": {
+          "n": 61,
+          "p50_ms": 44.0,
+          "p95_ms": 44.3
+        }
+      }
+    },
+    {
+      "usuarios": 10,
+      "segundos": 30.1,
+      "solicitudes": 4271,
+      "por_segundo": 142.1,
+      "errores_pct": 0.0,
+      "p50_ms": 64.1,
+      "p95_ms": 116.6,
+      "p99_ms": 144.9,
+      "max_ms": 207.8,
+      "pct_bajo_1s": 100.0,
+      "por_tipo": {
+        "predict": {
+          "n": 2614,
+          "p50_ms": 60.1,
+          "p95_ms": 96.5
+        },
+        "games": {
+          "n": 1243,
+          "p50_ms": 83.9,
+          "p95_ms": 136.3
+        },
+        "explain": {
+          "n": 414,
+          "p50_ms": 51.9,
+          "p95_ms": 74.3
+        }
+      }
+    },
+    {
+      "usuarios": 25,
+      "segundos": 30.2,
+      "solicitudes": 4770,
+      "por_segundo": 157.9,
+      "errores_pct": 0.0,
+      "p50_ms": 139.7,
+      "p95_ms": 303.8,
+      "p99_ms": 536.3,
+      "max_ms": 1604.7,
+      "pct_bajo_1s": 99.9,
+      "por_tipo": {
+        "predict": {
+          "n": 2844,
+          "p50_ms": 132.9,
+          "p95_ms": 317.3
+        },
+        "games": {
+          "n": 1485,
+          "p50_ms": 170.6,
+          "p95_ms": 303.9
+        },
+        "explain": {
+          "n": 441,
+          "p50_ms": 89.3,
+          "p95_ms": 149.9
+        }
+      }
+    },
+    {
+      "usuarios": 50,
+      "segundos": 30.4,
+      "solicitudes": 4861,
+      "por_segundo": 160.0,
+      "errores_pct": 0.02,
+      "p50_ms": 219.5,
+      "p95_ms": 900.7,
+      "p99_ms": 1982.1,
+      "max_ms": 5161.2,
+      "pct_bajo_1s": 95.8,
+      "por_tipo": {
+        "predict": {
+          "n": 2890,
+          "p50_ms": 220.1,
+          "p95_ms": 1241.6
+        },
+        "games": {
+          "n": 1511,
+          "p50_ms": 239.9,
+          "p95_ms": 401.1
+        },
+        "explain": {
+          "n": 460,
+          "p50_ms": 155.3,
+          "p95_ms": 239.4
+        }
+      }
+    },
+    {
+      "usuarios": 100,
+      "segundos": 30.7,
+      "solicitudes": 5308,
+      "por_segundo": 173.0,
+      "errores_pct": 0.06,
+      "p50_ms": 480.0,
+      "p95_ms": 1299.2,
+      "p99_ms": 2561.1,
+      "max_ms": 5501.2,
+      "pct_bajo_1s": 92.54,
+      "por_tipo": {
+        "predict": {
+          "n": 3254,
+          "p50_ms": 491.8,
+          "p95_ms": 1623.7
+        },
+        "games": {
+          "n": 1548,
+          "p50_ms": 491.4,
+          "p95_ms": 688.5
+        },
+        "explain": {
+          "n": 505,
+          "p50_ms": 392.0,
+          "p95_ms": 554.9
+        }
+      }
+    }
+  ]
+}

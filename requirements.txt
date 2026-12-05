@@ -1,15 +1,18 @@
-numpy>=1.26
-pandas>=2.2
-scikit-learn>=1.5
-imbalanced-learn>=0.12
-joblib>=1.4
-matplotlib>=3.8
-fastapi>=0.110
-uvicorn>=0.29
-pydantic>=2.0
-streamlit>=1.40
-requests>=2.31
-torch>=2.3
-shap>=0.46
-httpx>=0.27
-pytest>=8.0
+# Versiones exactas con las que se generaron los resultados y artefactos de la fase 3 (Python 3.13).
+# Fijarlas evita que una versión nueva cambie los resultados o impida cargar los modelos.
+numpy==2.5.3
+pandas==3.0.5
+scikit-learn==1.9.1
+imbalanced-learn==0.14.2
+joblib==1.6.0
+matplotlib==3.11.2
+kmodes==0.12.2
+torch==2.15.0
+shap==0.54.1
+fastapi==0.165.0
+starlette==1.7.0
+pydantic==2.13.5
+uvicorn==0.54.0
+requests==2.34.2
+httpx==0.29.0
+pytest==9.1.1

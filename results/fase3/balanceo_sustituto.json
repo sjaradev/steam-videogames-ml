@@ -1,0 +1,71 @@
+{
+  "tamanos_train": [
+    5727,
+    4170,
+    4808,
+    5089,
+    1612,
+    4903,
+    3614,
+    4677,
+    3532,
+    4809,
+    2583,
+    3553,
+    4455,
+    4321
+  ],
+  "razon_mayor_menor": 3.55,
+  "elegida_por_validacion": "Sin balanceo (línea base)",
+  "filas": [
+    {
+      "estrategia": "Sin balanceo (línea base)",
+      "filas_entrenamiento": 57853,
+      "segundos": 5.1,
+      "f1_macro_val": 0.8766,
+      "f1_macro_test": 0.8833,
+      "precision_macro_test": 0.8895,
+      "recall_macro_test": 0.8794,
+      "recall_grupo_menor_test": 0.9201,
+      "recall_min_test": 0.7774,
+      "auc_macro_ovr_test": 0.9943
+    },
+    {
+      "estrategia": "Sobremuestreo aleatorio",
+      "filas_entrenamiento": 80178,
+      "segundos": 9.5,
+      "f1_macro_val": 0.872,
+      "f1_macro_test": 0.8725,
+      "precision_macro_test": 0.8687,
+      "recall_macro_test": 0.8823,
+      "recall_grupo_menor_test": 0.9792,
+      "recall_min_test": 0.7635,
+      "auc_macro_ovr_test": 0.9942
+    },
+    {
+      "estrategia": "Submuestreo aleatorio",
+      "filas_entrenamiento": 22568,
+      "segundos": 2.5,
+      "f1_macro_val": 0.8638,
+      "f1_macro_test": 0.8661,
+      "precision_macro_test": 0.861,
+      "recall_macro_test": 0.8789,
+      "recall_grupo_menor_test": 0.9826,
+      "recall_min_test": 0.7555,
+      "auc_macro_ovr_test": 0.994
+    },
+    {
+      "estrategia": "Ponderación de clases",
+      "filas_entrenamiento": 57853,
+      "segundos": 5.5,
+      "f1_macro_val": 0.8719,
+      "f1_macro_test": 0.87,
+      "precision_macro_test": 0.8662,
+      "recall_macro_test": 0.8802,
+      "recall_grupo_menor_test": 0.9826,
+      "recall_min_test": 0.7616,
+      "auc_macro_ovr_test": 0.9942
+    }
+  ],
+  "aviso": "Las métricas miden cuánto reproduce el sustituto la asignación de K-Means, no si la tipología es correcta."
+}

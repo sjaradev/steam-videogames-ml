@@ -62,7 +62,7 @@ def main(source=SOURCE):
  fig,ax=plt.subplots(figsize=(9,5));ax.barh([a for a,b in items][::-1],[b for a,b in items][::-1]);ax.set_xlabel('Juegos (con 10+ reseñas y tags)');ax.set_title('Tags más frecuentes');savefigure('03_tags.png')
  # F4 reviews log
  r=model.total_reviews.clip(lower=0)
- fig,ax=plt.subplots(figsize=(8,3.5));ax.hist(np.log10(r+1),bins=35);ax.set_xlabel('log10(reseñas + 1)');ax.set_ylabel('Juegos');ax.set_title('Distribución de reseñas, escala logarítmica');savefigure('04_reseñas.png')
+ fig,ax=plt.subplots(figsize=(8,3.5));ax.hist(np.log10(r+1),bins=35);ax.set_xlabel('log10(reseñas + 1)');ax.set_ylabel('Juegos');ax.set_title('Distribución de reseñas, escala logarítmica');savefigure('04_resenas.png')
  # F5 correlation; no target label
  C=model[['positive_reviews','total_reviews','initial_price','final_price','discount_percent']].copy();C['positive_reviews']=np.log1p(C['positive_reviews']);C['total_reviews']=np.log1p(C['total_reviews']);C['initial_price']=np.log1p(C['initial_price'].clip(lower=0));C['final_price']=np.log1p(C['final_price'].clip(lower=0));corr=C.corr()
  fig,ax=plt.subplots(figsize=(7,5));im=ax.imshow(corr,vmin=-1,vmax=1,cmap='coolwarm');ax.set_xticks(range(len(C.columns)),C.columns,rotation=38,ha='right',fontsize=8);ax.set_yticks(range(len(C.columns)),C.columns,fontsize=8)

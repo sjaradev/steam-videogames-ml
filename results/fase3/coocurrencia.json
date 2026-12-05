@@ -1,0 +1,146 @@
+{
+  "tags": [
+    "Singleplayer",
+    "Indie",
+    "Casual",
+    "Adventure",
+    "Action",
+    "2D",
+    "Simulation",
+    "3D",
+    "Atmospheric",
+    "Strategy",
+    "RPG",
+    "Story Rich",
+    "Puzzle",
+    "Cute",
+    "Colorful",
+    "Exploration",
+    "Pixel Graphics",
+    "First-Person",
+    "Fantasy",
+    "Anime"
+  ],
+  "frecuencia_train": [
+    37888,
+    32759,
+    26372,
+    25132,
+    23640,
+    20366,
+    14611,
+    13950,
+    13050,
+    12414,
+    12168,
+    11866,
+    11825,
+    11295,
+    10961,
+    10589,
+    9834,
+    9611,
+    8842,
+    8585
+  ],
+  "pares_mas_asociados": [
+    {
+      "a": "Cute",
+      "b": "Colorful",
+      "lift": 2.37,
+      "juegos": 5073
+    },
+    {
+      "a": "3D",
+      "b": "First-Person",
+      "lift": 2.34,
+      "juegos": 5433
+    },
+    {
+      "a": "Cute",
+      "b": "Anime",
+      "lift": 2.31,
+      "juegos": 3880
+    },
+    {
+      "a": "2D",
+      "b": "Pixel Graphics",
+      "lift": 2.14,
+      "juegos": 7400
+    },
+    {
+      "a": "RPG",
+      "b": "Fantasy",
+      "lift": 2.13,
+      "juegos": 3961
+    },
+    {
+      "a": "Exploration",
+      "b": "First-Person",
+      "lift": 2.08,
+      "juegos": 3660
+    },
+    {
+      "a": "Atmospheric",
+      "b": "Exploration",
+      "lift": 2.03,
+      "juegos": 4845
+    },
+    {
+      "a": "Atmospheric",
+      "b": "First-Person",
+      "lift": 1.96,
+      "juegos": 4243
+    }
+  ],
+  "pares_menos_asociados": [
+    {
+      "a": "3D",
+      "b": "Anime",
+      "lift": 0.49,
+      "juegos": 1006
+    },
+    {
+      "a": "Strategy",
+      "b": "First-Person",
+      "lift": 0.46,
+      "juegos": 957
+    },
+    {
+      "a": "Cute",
+      "b": "First-Person",
+      "lift": 0.37,
+      "juegos": 698
+    },
+    {
+      "a": "First-Person",
+      "b": "Anime",
+      "lift": 0.35,
+      "juegos": 495
+    },
+    {
+      "a": "Pixel Graphics",
+      "b": "First-Person",
+      "lift": 0.32,
+      "juegos": 523
+    },
+    {
+      "a": "3D",
+      "b": "Pixel Graphics",
+      "lift": 0.26,
+      "juegos": 612
+    },
+    {
+      "a": "2D",
+      "b": "First-Person",
+      "lift": 0.15,
+      "juegos": 516
+    },
+    {
+      "a": "2D",
+      "b": "3D",
+      "lift": 0.12,
+      "juegos": 595
+    }
+  ]
+}

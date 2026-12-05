@@ -1,0 +1,45 @@
+# Publica la versión estática del explorador en GitHub Pages.
+# Requisito único en GitHub: Settings → Pages → Source: "GitHub Actions".
+name: Publicar en GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths: ['frontend/**', 'src/build_static.py', 'api/catalog.py', 'artifacts/modelo_tfidf.joblib',
+            'data/**', 'results/cluster_profiles.json', '.github/workflows/pages.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: requirements-pages.txt
+      - run: pip install -r requirements-pages.txt
+      - name: Generar sitio estático
+        run: python -m src.build_static
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

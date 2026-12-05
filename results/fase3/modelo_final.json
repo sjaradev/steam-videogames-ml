@@ -1,0 +1,186 @@
+{
+  "k": 14,
+  "segundos_entrenamiento": 16.7,
+  "jaccard_intra": 0.214,
+  "jaccard_azar": 0.1088,
+  "jaccard_nula": 0.1365,
+  "ventaja_vs_azar": 1.97,
+  "grupos_sobre_nula": 14,
+  "grupo_mayor_pct": 9.9,
+  "jaccard_grupo_min": 0.1541,
+  "jaccard_grupo_max": 0.2873,
+  "ari_5_semillas_media": 0.826,
+  "ari_5_semillas_min": 0.763,
+  "silueta_jaccard": 0.0528,
+  "silueta_coseno": 0.0992,
+  "ari_vs_binario_fase2": 0.512,
+  "umbral_ambigua_margen_distancia": 0.0124,
+  "pct_ambiguas_test": 10.0,
+  "margen_mediano": 0.0764,
+  "ms_por_clasificacion_sin_red": 0.034,
+  "psi_train_vs_val": 9e-05,
+  "psi_train_vs_test": 0.0001,
+  "grupos": [
+    {
+      "id": 0,
+      "nombre": "Puzzle / Casual / Relaxing",
+      "n_test": 1227,
+      "jaccard": 0.2137
+    },
+    {
+      "id": 1,
+      "nombre": "Sexual Content / Nudity / Hentai",
+      "n_test": 928,
+      "jaccard": 0.2873
+    },
+    {
+      "id": 2,
+      "nombre": "Simulation / Management / Building",
+      "n_test": 999,
+      "jaccard": 0.1835
+    },
+    {
+      "id": 3,
+      "nombre": "Horror / Psychological Horror / First-Person",
+      "n_test": 1166,
+      "jaccard": 0.2385
+    },
+    {
+      "id": 4,
+      "nombre": "VR / Indie / Simulation",
+      "n_test": 288,
+      "jaccard": 0.2529
+    },
+    {
+      "id": 5,
+      "nombre": "RPG / Action RPG / Fantasy",
+      "n_test": 1057,
+      "jaccard": 0.1701
+    },
+    {
+      "id": 6,
+      "nombre": "Indie / Casual / Action",
+      "n_test": 746,
+      "jaccard": 0.2843
+    },
+    {
+      "id": 7,
+      "nombre": "Multiplayer / Racing / Sports",
+      "n_test": 953,
+      "jaccard": 0.1541
+    },
+    {
+      "id": 8,
+      "nombre": "FPS / Shooter / Action",
+      "n_test": 839,
+      "jaccard": 0.2087
+    },
+    {
+      "id": 9,
+      "nombre": "Platformer / 2D Platformer / Action",
+      "n_test": 1043,
+      "jaccard": 0.2286
+    },
+    {
+      "id": 10,
+      "nombre": "Point & Click / Hidden Object / Adventure",
+      "n_test": 521,
+      "jaccard": 0.2187
+    },
+    {
+      "id": 11,
+      "nombre": "Bullet Hell / Shoot 'Em Up / Action",
+      "n_test": 748,
+      "jaccard": 0.2041
+    },
+    {
+      "id": 12,
+      "nombre": "Visual Novel / Story Rich / Multiple Endings",
+      "n_test": 958,
+      "jaccard": 0.2225
+    },
+    {
+      "id": 13,
+      "nombre": "Strategy / Turn-Based Strategy / Turn-Based Tactics",
+      "n_test": 926,
+      "jaccard": 0.1706
+    }
+  ],
+  "casos_pocos_tags": [
+    {
+      "tags": [
+        "Horror",
+        "First-Person",
+        "Atmospheric"
+      ],
+      "binario_fase2": "10: Indie / Casual / Action",
+      "tfidf_fase3": "4: Horror / Psychological Horror / First-Person",
+      "margen": 0.1343,
+      "ambigua": false
+    },
+    {
+      "tags": [
+        "Visual Novel",
+        "Story Rich"
+      ],
+      "binario_fase2": "10: Indie / Casual / Action",
+      "tfidf_fase3": "13: Visual Novel / Story Rich / Multiple Endings",
+      "margen": 0.1803,
+      "ambigua": false
+    },
+    {
+      "tags": [
+        "Shooter",
+        "FPS",
+        "Multiplayer"
+      ],
+      "binario_fase2": "10: Indie / Casual / Action",
+      "tfidf_fase3": "9: FPS / Shooter / Action",
+      "margen": 0.2227,
+      "ambigua": false
+    },
+    {
+      "tags": [
+        "Strategy",
+        "Turn-Based Strategy",
+        "Fantasy"
+      ],
+      "binario_fase2": "1: Strategy / Singleplayer / 2D",
+      "tfidf_fase3": "14: Strategy / Turn-Based Strategy / Turn-Based Tactics",
+      "margen": 0.1824,
+      "ambigua": false
+    },
+    {
+      "tags": [
+        "Casual",
+        "Indie"
+      ],
+      "binario_fase2": "10: Indie / Casual / Action",
+      "tfidf_fase3": "7: Indie / Casual / Action",
+      "margen": 0.2223,
+      "ambigua": false
+    },
+    {
+      "tags": [
+        "Puzzle"
+      ],
+      "binario_fase2": "10: Indie / Casual / Action",
+      "tfidf_fase3": "1: Puzzle / Casual / Relaxing",
+      "margen": 0.0391,
+      "ambigua": false
+    },
+    {
+      "tags": [
+        "Sexual Content",
+        "Nudity",
+        "Puzzle",
+        "Casual",
+        "Indie"
+      ],
+      "binario_fase2": "10: Indie / Casual / Action",
+      "tfidf_fase3": "2: Sexual Content / Nudity / Hentai",
+      "margen": 0.1996,
+      "ambigua": false
+    }
+  ]
+}
