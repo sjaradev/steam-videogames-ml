@@ -3,11 +3,12 @@
 Fase 3: el modelo principal es K-Means sobre tags TF-IDF normalizados (artifacts/modelo_tfidf.joblib).
 La regla de asignación y la explicación viven en src/tipologia.py, la misma que usa el entrenamiento.
 """
-from collections import Counter
+from collections import Counter, deque
 from contextlib import asynccontextmanager
 from pathlib import Path
 import hmac
 import json
+import logging
 import os
 import sqlite3
 import threading
@@ -31,6 +32,7 @@ METRICS = ROOT / 'results/fase3/modelo_final.json'
 MAP = ROOT / 'results/figures/11_mapa_pca.png'
 ADMIN_TOKEN = os.getenv('ACIF_ADMIN_TOKEN')  # sin token configurado, las rutas /admin quedan deshabilitadas
 PSI_MIN_CALLS = 50
+log = logging.getLogger(__name__)
 
 
 
@@ -40,7 +42,12 @@ async def lifespan(_app):
     load_model()
     init_db()
     warm_catalog()
+    stop_writer.clear()
+    thread = threading.Thread(target=writer, daemon=True)
+    thread.start()
     yield
+    stop_writer.set()
+    thread.join(timeout=15)
 
 
 app = FastAPI(title='ACIF104 - Tipologías Steam', version='0.3', lifespan=lifespan)
@@ -77,10 +84,39 @@ def init_db():
     db_con.commit()
 
 
+pending = deque()
+stop_writer = threading.Event()
+
+
 def log_call(row):
+    """Deja el registro en memoria; la clasificación no espera a la base de datos."""
+    pending.append((time.strftime('%Y-%m-%d %H:%M:%S', time.gmtime()), *row))
+
+
+def flush_calls():
+    """Escribe de una vez todo lo pendiente, en una sola transacción."""
     with db_lock:
-        db_con.execute("INSERT INTO calls_v3 VALUES(datetime('now'),?,?,?,?,?,?,?)", row)
-        db_con.commit()
+        rows = [pending.popleft() for _ in range(len(pending))]
+        if not rows:
+            return
+        try:
+            db_con.executemany('INSERT INTO calls_v3 VALUES(?,?,?,?,?,?,?,?)', rows)
+            db_con.commit()
+        except sqlite3.OperationalError:      # base ocupada por otro proceso: se reintenta en la vuelta siguiente
+            db_con.rollback()
+            pending.extendleft(reversed(rows))
+            log.warning('Registro de monitoreo ocupado; %s filas quedan pendientes.', len(rows))
+
+
+def writer():
+    """Con 200.000 juegos y 100 usuarios, los dos procesos competían por escribir una fila por consulta.
+
+    Un hilo por proceso escribe por lotes cada medio segundo. Si el servidor se cae de golpe se pierde,
+    como máximo, ese medio segundo de registros de monitoreo.
+    """
+    while not stop_writer.wait(.5):
+        flush_calls()
+    flush_calls()
 
 
 def load_model():
@@ -174,6 +210,7 @@ def psi(shares_ref, shares_new, eps=1e-4):
 
 @app.get('/monitor')
 def monitor():
+    flush_calls()
     with db_lock:
         rows = db_con.execute('SELECT cluster, latency_ms, distance, ambiguous, model_version FROM calls_v3').fetchall()
     out = {'calls': len(rows), 'counts': dict(Counter(str(r[0]) for r in rows)), 'mean_latency_ms': None,

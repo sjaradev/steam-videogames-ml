@@ -1,0 +1,126 @@
+{
+  "repeticiones": 40,
+  "procesos": 1,
+  "tamanos": [
+    {
+      "juegos": 82648,
+      "memoria_mb": 57.7,
+      "consultas": {
+        "Búsqueda por nombre": {
+          "mediana_ms": 5.5,
+          "p95_ms": 6.5
+        },
+        "Portada sin filtros": {
+          "mediana_ms": 2.8,
+          "p95_ms": 3.1
+        },
+        "Filtros de género y tags": {
+          "mediana_ms": 3.1,
+          "p95_ms": 4.0
+        },
+        "Tipología, año y precio": {
+          "mediana_ms": 4.4,
+          "p95_ms": 5.3
+        },
+        "Juegos similares": {
+          "mediana_ms": 3.1,
+          "p95_ms": 3.5
+        },
+        "Mapa": {
+          "mediana_ms": 1.6,
+          "p95_ms": 1.9
+        }
+      }
+    },
+    {
+      "juegos": 129618,
+      "memoria_mb": 90.0,
+      "consultas": {
+        "Búsqueda por nombre": {
+          "mediana_ms": 6.3,
+          "p95_ms": 7.6
+        },
+        "Portada sin filtros": {
+          "mediana_ms": 2.5,
+          "p95_ms": 2.8
+        },
+        "Filtros de género y tags": {
+          "mediana_ms": 2.9,
+          "p95_ms": 3.3
+        },
+        "Tipología, año y precio": {
+          "mediana_ms": 4.6,
+          "p95_ms": 5.0
+        },
+        "Juegos similares": {
+          "mediana_ms": 3.2,
+          "p95_ms": 3.8
+        },
+        "Mapa": {
+          "mediana_ms": 1.4,
+          "p95_ms": 1.6
+        }
+      }
+    },
+    {
+      "juegos": 200000,
+      "memoria_mb": 139.7,
+      "consultas": {
+        "Búsqueda por nombre": {
+          "mediana_ms": 9.2,
+          "p95_ms": 11.4
+        },
+        "Portada sin filtros": {
+          "mediana_ms": 2.9,
+          "p95_ms": 3.3
+        },
+        "Filtros de género y tags": {
+          "mediana_ms": 3.5,
+          "p95_ms": 4.1
+        },
+        "Tipología, año y precio": {
+          "mediana_ms": 6.2,
+          "p95_ms": 6.7
+        },
+        "Juegos similares": {
+          "mediana_ms": 4.1,
+          "p95_ms": 4.7
+        },
+        "Mapa": {
+          "mediana_ms": 1.5,
+          "p95_ms": 2.0
+        }
+      }
+    },
+    {
+      "juegos": 400000,
+      "memoria_mb": 281.4,
+      "consultas": {
+        "Búsqueda por nombre": {
+          "mediana_ms": 17.3,
+          "p95_ms": 22.6
+        },
+        "Portada sin filtros": {
+          "mediana_ms": 3.6,
+          "p95_ms": 4.1
+        },
+        "Filtros de género y tags": {
+          "mediana_ms": 4.6,
+          "p95_ms": 5.2
+        },
+        "Tipología, año y precio": {
+          "mediana_ms": 10.2,
+          "p95_ms": 11.0
+        },
+        "Juegos similares": {
+          "mediana_ms": 6.6,
+          "p95_ms": 7.6
+        },
+        "Mapa": {
+          "mediana_ms": 1.6,
+          "p95_ms": 2.1
+        }
+      }
+    }
+  ]
+}

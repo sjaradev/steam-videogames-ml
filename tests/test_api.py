@@ -152,3 +152,38 @@ def test_map_is_reproducible_and_adult_filter_applies_to_direct_routes():
             assert client.get(path).status_code == 404
         assert client.get(f'/map/points/{appid}?hide_adult=false').status_code == 200
         assert client.get('/games?include_tags=Nudity').json()['total'] == 0
+
+
+def test_export_csv_uses_active_filters():
+    import csv
+    import io
+    params = {'q': 'portal', 'include_tags': 'Puzzle', 'sort': 'name'}
+    with TestClient(app) as client:
+        search = client.get('/games', params={**params, 'page_size': 100}).json()
+        response = client.get('/games/export', params=params)
+        assert response.status_code == 200 and response.headers['content-type'].startswith('text/csv')
+        rows = list(csv.DictReader(io.StringIO(response.content.decode('utf-8-sig'))))
+        assert len(rows) == search['total'] >= 2
+        assert [int(row['appid']) for row in rows[:100]] == [game['appid'] for game in search['items']]
+        assert int(rows[0]['tipologia']) == search['items'][0]['cluster'] + 1
+        assert all('Puzzle' in row['tags'].split('; ') for row in rows)
+        assert client.get('/games/export?include_tags=not-a-catalog-tag').status_code == 422
+
+
+def test_sus_score_and_fleiss_kappa():
+    from src.usabilidad import puntaje_sus
+    from src.validacion_humana import fleiss_kappa
+    assert puntaje_sus([5, 1] * 5) == 100 and puntaje_sus([3] * 10) == 50 and puntaje_sus([1, 5] * 5) == 0
+    assert fleiss_kappa([[3, 0], [0, 3], [3, 0], [0, 3]]) == pytest.approx(1)
+    # ejemplo de referencia habitual, 14 evaluadores y 5 categorías: kappa = 0,210
+    table = [[0, 0, 0, 0, 14], [0, 2, 6, 4, 2], [0, 0, 3, 5, 6], [0, 3, 9, 2, 0], [2, 2, 8, 1, 1],
+             [7, 7, 0, 0, 0], [3, 2, 6, 3, 0], [2, 5, 3, 2, 2], [6, 5, 2, 1, 0], [0, 2, 2, 3, 7]]
+    assert fleiss_kappa(table) == pytest.approx(.210, abs=.001)
+
+
+def test_every_classification_is_logged():
+    with TestClient(app) as client:
+        before = client.get('/monitor').json()['calls']
+        for _ in range(5):
+            assert client.post('/predict', json={'tags': ['Horror', 'First-Person']}).status_code == 200
+        assert client.get('/monitor').json()['calls'] == before + 5

@@ -1,0 +1,64 @@
+{
+  "niveles": [
+    {
+      "usuarios": 1,
+      "segundos": 10.0,
+      "solicitudes": 229,
+      "por_segundo": 22.8,
+      "errores_pct": 0.0,
+      "p50_ms": 44.0,
+      "p95_ms": 44.2,
+      "p99_ms": 45.0,
+      "max_ms": 48.2,
+      "pct_bajo_1s": 100.0
+    },
+    {
+      "usuarios": 10,
+      "segundos": 10.0,
+      "solicitudes": 2280,
+      "por_segundo": 227.3,
+      "errores_pct": 0.0,
+      "p50_ms": 44.0,
+      "p95_ms": 44.5,
+      "p99_ms": 48.1,
+      "max_ms": 48.7,
+      "pct_bajo_1s": 100.0
+    },
+    {
+      "usuarios": 25,
+      "segundos": 10.0,
+      "solicitudes": 5678,
+      "por_segundo": 565.7,
+      "errores_pct": 0.0,
+      "p50_ms": 44.0,
+      "p95_ms": 47.8,
+      "p99_ms": 48.2,
+      "max_ms": 52.2,
+      "pct_bajo_1s": 100.0
+    },
+    {
+      "usuarios": 50,
+      "segundos": 10.0,
+      "solicitudes": 11282,
+      "por_segundo": 1123.3,
+      "errores_pct": 0.0,
+      "p50_ms": 44.1,
+      "p95_ms": 48.1,
+      "p99_ms": 48.9,
+      "max_ms": 52.5,
+      "pct_bajo_1s": 100.0
+    },
+    {
+      "usuarios": 100,
+      "segundos": 10.0,
+      "solicitudes": 22325,
+      "por_segundo": 2222.6,
+      "errores_pct": 0.0,
+      "p50_ms": 44.1,
+      "p95_ms": 48.4,
+      "p99_ms": 52.0,
+      "max_ms": 67.6,
+      "pct_bajo_1s": 100.0
+    }
+  ]
+}

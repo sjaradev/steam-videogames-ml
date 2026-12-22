@@ -10,6 +10,7 @@ __pycache__/
 /data/app_dataset*.csv
 # Base de consultas local: contiene solo telemetría de pruebas
 /artifacts/*.sqlite
+/artifacts/*.sqlite-*
 # Registros del servidor: no se versionan
 *.log
 /artifacts/*.log

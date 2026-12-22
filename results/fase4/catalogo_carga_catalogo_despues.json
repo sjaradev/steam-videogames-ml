@@ -1,0 +1,201 @@
+{
+  "url": "http://127.0.0.1:8012",
+  "mezcla": "40 % nombre, 20 % filtros, 15 % portada, 15 % similares, 10 % mapa",
+  "niveles": [
+    {
+      "usuarios": 1,
+      "segundos": 30.0,
+      "solicitudes": 661,
+      "por_segundo": 22.0,
+      "errores_pct": 0.0,
+      "p50_ms": 48.1,
+      "p95_ms": 56.1,
+      "p99_ms": 60.0,
+      "max_ms": 174.5,
+      "pct_bajo_1s": 100.0,
+      "por_tipo": {
+        "filtros": {
+          "n": 119,
+          "p50_ms": 48.0,
+          "p95_ms": 48.1
+        },
+        "mapa": {
+          "n": 71,
+          "p50_ms": 1.9,
+          "p95_ms": 2.4
+        },
+        "nombre": {
+          "n": 267,
+          "p50_ms": 52.1,
+          "p95_ms": 58.2
+        },
+        "portada": {
+          "n": 95,
+          "p50_ms": 48.0,
+          "p95_ms": 48.1
+        },
+        "similares": {
+          "n": 109,
+          "p50_ms": 48.0,
+          "p95_ms": 48.9
+        }
+      }
+    },
+    {
+      "usuarios": 10,
+      "segundos": 30.0,
+      "solicitudes": 4661,
+      "por_segundo": 155.1,
+      "errores_pct": 0.0,
+      "p50_ms": 64.0,
+      "p95_ms": 103.9,
+      "p99_ms": 116.3,
+      "max_ms": 176.6,
+      "pct_bajo_1s": 100.0,
+      "por_tipo": {
+        "filtros": {
+          "n": 952,
+          "p50_ms": 61.2,
+          "p95_ms": 99.9
+        },
+        "mapa": {
+          "n": 479,
+          "p50_ms": 8.0,
+          "p95_ms": 31.1
+        },
+        "nombre": {
+          "n": 1847,
+          "p50_ms": 72.6,
+          "p95_ms": 108.1
+        },
+        "portada": {
+          "n": 688,
+          "p50_ms": 59.9,
+          "p95_ms": 94.7
+        },
+        "similares": {
+          "n": 695,
+          "p50_ms": 64.1,
+          "p95_ms": 104.0
+        }
+      }
+    },
+    {
+      "usuarios": 25,
+      "segundos": 30.1,
+      "solicitudes": 5444,
+      "por_segundo": 180.6,
+      "errores_pct": 0.0,
+      "p50_ms": 144.1,
+      "p95_ms": 203.7,
+      "p99_ms": 227.9,
+      "max_ms": 286.4,
+      "pct_bajo_1s": 100.0,
+      "por_tipo": {
+        "filtros": {
+          "n": 1127,
+          "p50_ms": 156.2,
+          "p95_ms": 212.1
+        },
+        "mapa": {
+          "n": 572,
+          "p50_ms": 47.5,
+          "p95_ms": 91.6
+        },
+        "nombre": {
+          "n": 2145,
+          "p50_ms": 152.0,
+          "p95_ms": 200.9
+        },
+        "portada": {
+          "n": 774,
+          "p50_ms": 139.4,
+          "p95_ms": 191.9
+        },
+        "similares": {
+          "n": 826,
+          "p50_ms": 144.0,
+          "p95_ms": 204.9
+        }
+      }
+    },
+    {
+      "usuarios": 50,
+      "segundos": 30.1,
+      "solicitudes": 8844,
+      "por_segundo": 293.7,
+      "errores_pct": 0.0,
+      "p50_ms": 165.7,
+      "p95_ms": 288.0,
+      "p99_ms": 343.7,
+      "max_ms": 507.9,
+      "pct_bajo_1s": 100.0,
+      "por_tipo": {
+        "filtros": {
+          "n": 1766,
+          "p50_ms": 171.8,
+          "p95_ms": 292.0
+        },
+        "mapa": {
+          "n": 916,
+          "p50_ms": 70.7,
+          "p95_ms": 141.0
+        },
+        "nombre": {
+          "n": 3558,
+          "p50_ms": 192.1,
+          "p95_ms": 304.1
+        },
+        "portada": {
+          "n": 1295,
+          "p50_ms": 164.8,
+          "p95_ms": 272.1
+        },
+        "similares": {
+          "n": 1309,
+          "p50_ms": 145.0,
+          "p95_ms": 247.7
+        }
+      }
+    },
+    {
+      "usuarios": 100,
+      "segundos": 30.2,
+      "solicitudes": 8914,
+      "por_segundo": 294.7,
+      "errores_pct": 0.0,
+      "p50_ms": 307.9,
+      "p95_ms": 563.3,
+      "p99_ms": 625.0,
+      "max_ms": 752.6,
+      "pct_bajo_1s": 100.0,
+      "por_tipo": {
+        "filtros": {
+          "n": 1754,
+          "p50_ms": 347.9,
+          "p95_ms": 572.0
+        },
+        "mapa": {
+          "n": 882,
+          "p50_ms": 170.1,
+          "p95_ms": 320.6
+        },
+        "nombre": {
+          "n": 3552,
+          "p50_ms": 379.0,
+          "p95_ms": 579.8
+        },
+        "portada": {
+          "n": 1375,
+          "p50_ms": 327.8,
+          "p95_ms": 553.5
+        },
+        "similares": {
+          "n": 1351,
+          "p50_ms": 264.2,
+          "p95_ms": 416.7
+        }
+      }
+    }
+  ]
+}

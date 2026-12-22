@@ -1,4 +1,4 @@
-import {button, el, gameLink, group, hideAdult, node, number, option, percent, request, setStatus} from './ui.js';
+import {button, download, el, gameLink, group, hideAdult, node, number, option, percent, request, setStatus} from './ui.js';
 import {setupMap} from './map.js';
 
 const form = el('search-form');
@@ -130,7 +130,25 @@ function searchParams() {
   return params;
 }
 
+async function exportCsv() {
+  const control = el('export-csv');
+  control.disabled = true;
+  control.textContent = 'Preparando archivo…';
+  try {
+    const params = searchParams();
+    params.delete('page');
+    params.delete('page_size');
+    download('juegos_steam.csv', await request('/games/export', params));
+  } catch (error) {
+    setStatus('search-status', error.message);
+  } finally {
+    control.disabled = false;
+    control.textContent = 'Descargar resultados (CSV)';
+  }
+}
+
 function resetSearchOutput() {
+  el('export-csv').hidden = true;
   el('pagination').hidden = true;
   el('search-results').replaceChildren();
 }
@@ -158,6 +176,7 @@ async function search(nextPage = 1, focusResults = false) {
     const pages = Math.ceil(result.total / pageSize);
     setStatus('search-status', result.total ? `${number(result.total)} ${result.total === 1 ? 'juego encontrado' : 'juegos encontrados'}` : 'No hay juegos con estos filtros.');
     el('search-results').append(...result.items.map(game => card(game)));
+    el('export-csv').hidden = !result.total;
     el('pagination').hidden = pages < 2;
     el('previous').disabled = page === 1;
     el('next').disabled = page >= pages;
@@ -496,6 +515,7 @@ for (const kind of ['include', 'exclude']) {
     if (event.key === 'Enter') { event.preventDefault(); addTag(kind); }
   });
 }
+el('export-csv').addEventListener('click', exportCsv);
 el('previous').addEventListener('click', () => search(page - 1, true));
 el('next').addEventListener('click', () => search(page + 1, true));
 el('hide-adult').addEventListener('change', syncAdultFilter);

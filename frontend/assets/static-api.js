@@ -111,7 +111,7 @@ function compareValues(a, b) {
   return a < b ? -1 : a > b ? 1 : 0;
 }
 
-function searchGames(s, p) {
+function searchGames(s, p, asRows = false) {
   const get = key => p.get(key);
   if (get('query') != null) {
     const q = normalizeName(get('query'));
@@ -185,11 +185,25 @@ function searchGames(s, p) {
       return dir * compareValues(va, vb) || c.appid[a] - c.appid[b];
     });
   }
+  if (asRows) return rows;
   const page = Math.max(1, Number(get('page') ?? 1));
   const size = Math.min(100, Math.max(1, Number(get('page_size') ?? 25)));
   const start = Math.min((page - 1) * size, rows.length);
   return {items: rows.slice(start, start + size).map(r => game(s, r)), total: rows.length, page, page_size: size,
     model_version: s.model.model_version_hash};
+}
+
+// Mismas columnas que /games/export en el backend.
+function exportCsv(s, p) {
+  const cell = v => { const t = v == null ? '' : String(v); return /[",\n\r]/.test(t) ? `"${t.replaceAll('"', '""')}"` : t; };
+  const lines = [['appid', 'nombre', 'tipologia', 'nombre_tipologia', 'anio', 'precio', 'moneda', 'gratis', 'resenas', 'proporcion_positivas', 'generos', 'tags'].join(',')];
+  for (const r of searchGames(s, p, true)) {
+    const g = game(s, r);
+    lines.push([g.appid, /^[=+\-@\t\r]/.test(g.name) ? `'${g.name}` : g.name, g.cluster + 1, s.model.names[g.cluster], g.release_year,
+      g.final_price, g.currency, g.is_free ? 'si' : 'no', g.total_reviews, g.positive_ratio == null ? null : Math.round(g.positive_ratio * 1000) / 1000,
+      g.genres.join('; '), g.tags.join('; ')].map(cell).join(','));
+  }
+  return lines.join('\n') + '\n';
 }
 
 function similar(s, appid, p) {
@@ -346,6 +360,7 @@ export async function handle(path, params = null, options = {}) {
   const parts = path.split('?')[0].split('/').filter(Boolean);
   try {
     if (parts[0] === 'games' && parts.length === 1) return searchGames(s, p);
+    if (parts[0] === 'games' && parts[1] === 'export') return exportCsv(s, p);
     if (parts[0] === 'games' && parts[1] === 'facets') {
       return {genres: s.catalog.genres, tags: s.catalog.tags, clusters: s.catalog.clusters, currencies: s.catalog.currencies};
     }

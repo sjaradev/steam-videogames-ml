@@ -44,7 +44,15 @@ export async function request(path, params = null, options) {
     const body = await response.json().catch(() => ({}));
     throw new Error(typeof body.detail === 'string' ? body.detail : 'No se pudo completar la solicitud. Revisa los valores e inténtalo nuevamente.');
   }
-  return response.json();
+  return response.headers.get('content-type')?.startsWith('text/csv') ? response.text() : response.json();
 }
 
 export const hideAdult = () => el('hide-adult').checked;
+
+export function download(name, text) {
+  const link = node('a');
+  link.href = URL.createObjectURL(new Blob(['\ufeff', text.replace(/^\ufeff/, '')], {type: 'text/csv;charset=utf-8'}));
+  link.download = name;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+}
