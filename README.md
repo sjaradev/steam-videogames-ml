@@ -1,9 +1,20 @@
-# ACIF104 · Semana 9 · Grupo 11
+# ACIF104 · Entrega final · Grupo 11
 
 **Mapa de tipologías de videojuegos de Steam**. Proyecto del Grupo 11 para ACIF104 (UNAB). Agrupamos los juegos de Steam según sus tags para descubrir tipologías más específicas que los géneros oficiales, y las mostramos en una aplicación web que explica cada clasificación.
 
 - Sitio publicado (versión estática): https://sjaradev.github.io/steam-videogames-ml/
 - Integrantes: Fernando Flores Tobar, Mario Toro Muñoz y Sergio Jara Astete.
+
+## Qué cambió en la fase 4 (entrega final)
+
+| Tema | Fase 3 | Fase 4 |
+|---|---|---|
+| Redes neuronales | Tres autoencoders | Se suman IDEC (objetivo de asignación) y CC (contrastivo); ninguna supera a K-Means TF-IDF |
+| Tamaño del catálogo | Medido con 82.649 juegos | Medido con 129.618, 200.000 y 400.000; búsqueda reescrita con índices en memoria |
+| Prueba de carga | Cliente httpx | Cliente propio con sockets: httpx se saturaba con 50 usuarios o más |
+| Exportar (RF-11) | CSV en el repositorio | Botón «Descargar resultados (CSV)» y ruta `/games/export` |
+| Personas | Formulario en CSV | Formularios web de validación de nombres y de usabilidad (SUS), con scripts que calculan los resultados |
+| Fuera de la población | — | Modelo aplicado a 46.971 juegos con menos de 10 reseñas |
 
 ## Qué cambió en la fase 3
 
@@ -86,7 +97,34 @@ python -m src.validacion_humana --parte formulario
 
 # 9. Sitio estático para GitHub Pages (carpeta site/)
 python -m src.build_static
+
+# 10. Fase 4: redes de agrupamiento profundo (≈ 12 min)
+python -m src.clustering_profundo --parte ajuste
+python -m src.clustering_profundo --parte entrenar
+python -m src.clustering_profundo --parte resumen
+
+# 11. Modelo en juegos con menos de 10 reseñas y piloto de subgrupos
+python -m src.generalizacion
+
+# 12. Catálogos de prueba y búsqueda con 200.000 y 400.000 juegos
+python tests/prueba_catalogo.py --parte construir
+python tests/prueba_catalogo.py --parte medir --salida despues
+python tests/prueba_catalogo.py --parte generador
+python tests/prueba_catalogo.py --parte carga --salida despues
+
+# 13. Figuras del informe final
+python -m src.figuras_informe
 ```
+
+Los archivos `results/fase4/*_antes.json` se midieron con la búsqueda de la fase 3 (commit `04646c5`) y el mismo generador de carga; no se regeneran con el código actual.
+
+## Pruebas con personas
+
+1. `python -m src.formularios_web` genera `docs/validacion/formulario_nombres.html` y `docs/usabilidad/formulario_sus.html`. También quedan publicados en el sitio como `validacion.html` y `usabilidad.html`.
+2. Cada persona responde y manda su CSV. Se guardan como `docs/validacion/respuestas_<alias>.csv` y `docs/usabilidad/sus_<alias>.csv`.
+3. `python -m src.validacion_humana --parte acuerdo` calcula el kappa de Fleiss y la coincidencia con el modelo; `python -m src.usabilidad`, el SUS, las tareas logradas y los tiempos. Los resultados quedan en `results/fase4/`.
+
+Resultados del 22 de diciembre de 2026 (los participantes aparecen como P1 a P5): el kappa de Fleiss es 0,75, pero la mayoría coincide con el modelo en 43,3 % de los juegos (meta: 60 %), así que **los nombres de las tipologías no pasaron la validación** y siguen siendo provisionales. La usabilidad sí cumple: SUS de 83,5 (meta: 68), 20 de 20 tareas logradas y 19,5 s de mediana para clasificar un juego.
 
 Las salidas quedan en `results/fase3/` (JSON con todas las métricas) y `results/figures/` (figuras 15 a 23). Los artefactos livianos del modelo (`artifacts/modelo_tfidf.joblib`, `artifacts/kmeans_tfidf.joblib`) están en el repositorio para probar la aplicación sin reentrenar. Los sustitutos (`artifacts/surrogate*.joblib`) pesan más de 60 MB y no se versionan: los crea el paso 6.
 
@@ -103,9 +141,9 @@ uvicorn api.main:app --host 127.0.0.1 --port 8000
 
 La interfaz permite buscar juegos con filtros, ver juegos similares, comparar hasta tres juegos, explorar las tipologías, clasificar un juego nuevo por sus tags y ver por qué quedó en esa tipología (aporte de cada tag, tipologías alternativas y aviso si la asignación es ambigua), un mapa interactivo y el monitoreo.
 
-Rutas principales: `GET /health`, `/tags`, `/clusters`, `/profiles`, `/games`, `/games/facets`, `/games/{appid}`, `/games/{appid}/similar`, `/compare`, `/explain/{appid}`, `/map/points`, `/metrics`, `/monitor`, `/ui` y `POST /predict`. `POST /admin/reload` recarga un modelo reentrenado y exige el encabezado `X-Admin-Token` con el valor de la variable de entorno `ACIF_ADMIN_TOKEN`.
+Rutas principales: `GET /health`, `/tags`, `/clusters`, `/profiles`, `/games`, `/games/export`, `/games/facets`, `/games/{appid}`, `/games/{appid}/similar`, `/compare`, `/explain/{appid}`, `/map/points`, `/metrics`, `/monitor`, `/ui` y `POST /predict`. `POST /admin/reload` recarga un modelo reentrenado y exige el encabezado `X-Admin-Token` con el valor de la variable de entorno `ACIF_ADMIN_TOKEN`.
 
-El monitoreo registra en SQLite cada clasificación (tipología, distancia al centro, margen, si fue ambigua, número de tags, versión del modelo y latencia) y `/monitor` resume latencia media y p95, porcentaje de asignaciones ambiguas y el PSI de la distribución de tipologías frente a la del catálogo (estable < 0,10; revisar 0,10–0,25; alerta > 0,25).
+El monitoreo registra en SQLite cada clasificación, por lotes cada medio segundo (tipología, distancia al centro, margen, si fue ambigua, número de tags, versión del modelo y latencia) y `/monitor` resume latencia media y p95, porcentaje de asignaciones ambiguas y el PSI de la distribución de tipologías frente a la del catálogo (estable < 0,10; revisar 0,10–0,25; alerta > 0,25).
 
 Seguridad: las entradas se validan con Pydantic (1 a 20 tags del vocabulario; error 422 si no), no se guardan datos personales y la ruta administrativa exige token. Para exponer el backend a Internet hay que ponerlo detrás de HTTPS.
 
@@ -125,12 +163,12 @@ python -m http.server 8090 --directory site      # abrir http://127.0.0.1:8090/
 ## Pruebas
 
 ```bash
-pytest -q                                          # 11 pruebas de la API y del modelo
+pytest -q                                          # 14 pruebas de la API y del modelo
 uvicorn api.main:app --port 8000 --workers 2       # en otra terminal, para la prueba de carga
 python tests/prueba_carga.py --url http://127.0.0.1:8000 --usuarios 1 10 25 50 100 --segundos 30
 ```
 
-Las pruebas automáticas cubren carga del modelo, perfiles y vocabulario, clasificación y su explicación, validación de entradas, ruta administrativa sin token, búsqueda avanzada, similitud, comparador, mapa y filtro de contenido adulto. También comprueban que la regla de `src/tipologia.py` da la misma tipología que `KMeans.predict` y que la suma de los aportes SHAP más el valor base es igual al margen.
+Las pruebas automáticas cubren carga del modelo, perfiles y vocabulario, clasificación y su explicación, validación de entradas, ruta administrativa sin token, búsqueda avanzada, similitud, comparador, mapa, exportación a CSV, registro de cada clasificación, puntaje SUS, kappa de Fleiss y filtro de contenido adulto. También comprueban que la regla de `src/tipologia.py` da la misma tipología que `KMeans.predict` y que la suma de los aportes SHAP más el valor base es igual al margen.
 
 ## Estructura
 
@@ -150,13 +188,19 @@ src/modelo_fase3.py                Coocurrencia, selección de k, modelo final, 
 src/tipologia.py                   Regla de asignación y explicación SHAP exacta del modelo principal
 src/build_catalog.py               Perfiles de las tipologías y catálogo de consulta
 src/build_static.py                Sitio estático para GitHub Pages
-src/validacion_humana.py           Formulario de validación y kappa de Fleiss
+src/validacion_humana.py           Selección de juegos y kappa de Fleiss
+src/formularios_web.py             Formularios web de validación y usabilidad
+src/usabilidad.py                  Puntaje SUS, tareas logradas y tiempos
+src/clustering_profundo.py         Redes IDEC y CC (fase 4)
+src/generalizacion.py              Juegos con menos de 10 reseñas y piloto de subgrupos
+src/figuras_informe.py             Figuras del informe final
 src/validez_tipologias.py          Validez de la fase 2 (referencias nulas, TF-IDF y LDA)
 tests/test_api.py                  Pruebas automáticas
 tests/prueba_carga.py              Prueba de carga con usuarios concurrentes
+tests/prueba_catalogo.py           Búsqueda con catálogos de hasta 400.000 juegos
 docs/                              Capturas de la interfaz y formulario de validación
 data/                              Catálogo indexado, vocabulario y matrices procesadas
 artifacts/                         Modelos entrenados
-results/                           Métricas (JSON), figuras 01 a 23 y perfiles
+results/                           Métricas (JSON), figuras (las del informe en figures/final) y perfiles
 .github/workflows/pages.yml        Publicación automática en GitHub Pages
 ```
