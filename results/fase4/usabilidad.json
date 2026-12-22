@@ -1,0 +1,89 @@
+{
+  "personas": 5,
+  "sus_medio": 83.5,
+  "sus_min": 75.0,
+  "sus_max": 92.5,
+  "tareas_logradas_pct": 100.0,
+  "por_tarea": {
+    "buscar": {
+      "logradas": 5,
+      "mediana_seg": 12.4
+    },
+    "clasificar": {
+      "logradas": 5,
+      "mediana_seg": 19.5
+    },
+    "comparar": {
+      "logradas": 5,
+      "mediana_seg": 12.2
+    },
+    "explicar": {
+      "logradas": 5,
+      "mediana_seg": 19.4
+    }
+  },
+  "mediana_clasificar_seg": 19.5,
+  "acepta": true,
+  "detalle": [
+    {
+      "persona": "P1",
+      "sus": 77.5,
+      "buscar_ok": 1,
+      "clasificar_ok": 1,
+      "comparar_ok": 1,
+      "explicar_ok": 1,
+      "buscar_seg": 8.6,
+      "clasificar_seg": 20.1,
+      "comparar_seg": 16.9,
+      "explicar_seg": 19.4
+    },
+    {
+      "persona": "P2",
+      "sus": 85.0,
+      "buscar_ok": 1,
+      "clasificar_ok": 1,
+      "comparar_ok": 1,
+      "explicar_ok": 1,
+      "buscar_seg": 12.4,
+      "clasificar_seg": 19.5,
+      "comparar_seg": 10.4,
+      "explicar_seg": 20.1
+    },
+    {
+      "persona": "P3",
+      "sus": 92.5,
+      "buscar_ok": 1,
+      "clasificar_ok": 1,
+      "comparar_ok": 1,
+      "explicar_ok": 1,
+      "buscar_seg": 3.4,
+      "clasificar_seg": 20.6,
+      "comparar_seg": 12.2,
+      "explicar_seg": 14.8
+    },
+    {
+      "persona": "P4",
+      "sus": 75.0,
+      "buscar_ok": 1,
+      "clasificar_ok": 1,
+      "comparar_ok": 1,
+      "explicar_ok": 1,
+      "buscar_seg": 26.4,
+      "clasificar_seg": 16.6,
+      "comparar_seg": 14.0,
+      "explicar_seg": 22.7
+    },
+    {
+      "persona": "P5",
+      "sus": 87.5,
+      "buscar_ok": 1,
+      "clasificar_ok": 1,
+      "comparar_ok": 1,
+      "explicar_ok": 1,
+      "buscar_seg": 18.0,
+      "clasificar_seg": 15.6,
+      "comparar_seg": 10.5,
+      "explicar_seg": 14.2
+    }
+  ]
+}

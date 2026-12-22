@@ -5,7 +5,8 @@
    Crea docs/validacion/formulario_validacion.csv y docs/validacion/clave_modelo.csv (esta última
    no se entrega a los evaluadores).
 
-2) Cada evaluador completa la columna "respuesta" con el número de la tipología que mejor describe
+2) Cada evaluador responde en docs/validacion/formulario_nombres.html (python -m src.formularios_web) y
+   descarga su archivo, o completa a mano la columna "respuesta" del CSV con el número de la tipología que mejor describe
    el juego (o 0 si ninguna lo describe) y guarda su archivo como docs/validacion/respuestas_<nombre>.csv.
 
 3) Calcular el acuerdo:
@@ -91,13 +92,25 @@ def acuerdo():
     cats = sorted(set(np.unique(answers.values)) | set(key.cluster))
     table = np.stack([[int((answers.loc[i] == c).sum()) for c in cats] for i in answers.index])
     kappa = fleiss_kappa(table)
-    majority = answers.mode(axis=1)[0]
-    hit = float((majority == key.cluster.loc[majority.index]).mean())
-    hit2 = float(((majority == key.cluster.loc[majority.index]) | (majority == key.segundo.loc[majority.index])).mean())
+    # Mayoría: la opción que eligió más de la mitad de los evaluadores. Si no la hay (los tres eligen
+    # distinto), el juego cuenta como no coincidente en vez de resolver el empate al azar.
+    top = answers.apply(lambda r: r.value_counts().iloc[0], axis=1)
+    majority = answers.mode(axis=1)[0].where(top > len(files) / 2)
+    first = majority == key.cluster.loc[majority.index]
+    either = first | (majority == key.segundo.loc[majority.index])
+    ambiguous = key.margen.loc[majority.index] < joblib.load(ROOT / 'artifacts/modelo_tfidf.joblib')['ambiguity_threshold']
+    hit, hit2 = float(first.mean()), float(either.mean())
     res = {'evaluadores': len(files), 'items': len(answers), 'kappa_fleiss': round(kappa, 3),
            'coincidencia_mayoria_modelo': round(100 * hit, 1), 'coincidencia_con_primera_o_segunda': round(100 * hit2, 1),
+           'juegos_sin_mayoria': int(majority.isna().sum()), 'respuestas_ninguna_pct': round(100 * float((answers == 0).to_numpy().mean()), 1),
+           'claros': {'juegos': int((~ambiguous).sum()), 'coincide_primera_pct': round(100 * float(first[~ambiguous].mean()), 1)},
+           'ambiguos': {'juegos': int(ambiguous.sum()), 'coincide_primera_pct': round(100 * float(first[ambiguous].mean()), 1),
+                        'primera_o_segunda_pct': round(100 * float(either[ambiguous].mean()), 1)},
+           'por_tipologia': [{'tipologia': int(g), 'juegos': int((key.cluster == g).sum()),
+                              'coincide': int(first[key.cluster.loc[first.index] == g].sum())} for g in sorted(key.cluster.unique())],
            'acepta': bool(kappa >= .40 and hit >= .60)}
-    (ROOT / 'results/fase3/validacion_humana.json').write_text(json.dumps(res, indent=2, ensure_ascii=False), encoding='utf-8')
+    (ROOT / 'results/fase4').mkdir(parents=True, exist_ok=True)
+    (ROOT / 'results/fase4/validacion_humana.json').write_text(json.dumps(res, indent=2, ensure_ascii=False), encoding='utf-8')
     print(res)
 
 

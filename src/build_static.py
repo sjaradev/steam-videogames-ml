@@ -5,7 +5,7 @@ lo que el backend calcula en línea (catálogo, perfiles y modelo) y copia la mi
 data-mode="static". En ese modo, frontend/assets/static-api.js responde las mismas rutas que la API
 (búsqueda, similares, comparador, mapa, clasificación y explicación) dentro del navegador.
 
-El modelo es pequeño (12 centros × 150 tags y el IDF), así que la clasificación y su explicación
+El modelo es pequeño (14 centros × 150 tags y el IDF), así que la clasificación y su explicación
 se calculan igual que en src/tipologia.py.
 
 Uso: python -m src.build_static            (después de entrenar y de build_catalog)
@@ -79,6 +79,10 @@ def main():
     html = (ROOT / 'frontend/index.html').read_text(encoding='utf-8')
     html = html.replace('<html lang="es">', '<html lang="es" data-mode="static">', 1)
     (SITE / 'index.html').write_text(html, encoding='utf-8')
+    # Formularios de las pruebas con personas (fase 4), para responder desde el celular
+    for origen, destino in (('docs/validacion/formulario_nombres.html', 'validacion.html'), ('docs/usabilidad/formulario_sus.html', 'usabilidad.html')):
+        if (ROOT / origen).exists():
+            shutil.copy(ROOT / origen, SITE / destino)
     (SITE / '.nojekyll').write_text('', encoding='utf-8')
     for p in sorted(data.iterdir()):
         print(p.name, round(p.stat().st_size / 1e6, 2), 'MB')

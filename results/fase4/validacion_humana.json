@@ -1,0 +1,86 @@
+{
+  "evaluadores": 3,
+  "items": 30,
+  "kappa_fleiss": 0.75,
+  "coincidencia_mayoria_modelo": 43.3,
+  "coincidencia_con_primera_o_segunda": 66.7,
+  "juegos_sin_mayoria": 2,
+  "respuestas_ninguna_pct": 6.7,
+  "claros": {
+    "juegos": 20,
+    "coincide_primera_pct": 50.0
+  },
+  "ambiguos": {
+    "juegos": 10,
+    "coincide_primera_pct": 30.0,
+    "primera_o_segunda_pct": 60.0
+  },
+  "por_tipologia": [
+    {
+      "tipologia": 1,
+      "juegos": 3,
+      "coincide": 2
+    },
+    {
+      "tipologia": 3,
+      "juegos": 3,
+      "coincide": 0
+    },
+    {
+      "tipologia": 4,
+      "juegos": 2,
+      "coincide": 1
+    },
+    {
+      "tipologia": 5,
+      "juegos": 2,
+      "coincide": 2
+    },
+    {
+      "tipologia": 6,
+      "juegos": 2,
+      "coincide": 2
+    },
+    {
+      "tipologia": 7,
+      "juegos": 3,
+      "coincide": 0
+    },
+    {
+      "tipologia": 8,
+      "juegos": 1,
+      "coincide": 1
+    },
+    {
+      "tipologia": 9,
+      "juegos": 2,
+      "coincide": 2
+    },
+    {
+      "tipologia": 10,
+      "juegos": 3,
+      "coincide": 3
+    },
+    {
+      "tipologia": 11,
+      "juegos": 2,
+      "coincide": 0
+    },
+    {
+      "tipologia": 12,
+      "juegos": 2,
+      "coincide": 0
+    },
+    {
+      "tipologia": 13,
+      "juegos": 3,
+      "coincide": 0
+    },
+    {
+      "tipologia": 14,
+      "juegos": 2,
+      "coincide": 0
+    }
+  ],
+  "acepta": false
+}
