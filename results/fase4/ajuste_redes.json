@@ -1,0 +1,44 @@
+{
+  "IDEC": {
+    "pruebas": [
+      {
+        "gamma": 0.1,
+        "jaccard_val": 0.1461,
+        "grupos": 12,
+        "epocas": 120,
+        "segundos": 53.8
+      },
+      {
+        "gamma": 1.0,
+        "jaccard_val": 0.1544,
+        "grupos": 12,
+        "epocas": 120,
+        "segundos": 68.2
+      }
+    ],
+    "elegido": {
+      "gamma": 1.0
+    }
+  },
+  "CC": {
+    "pruebas": [
+      {
+        "quitar": 0.2,
+        "jaccard_val": 0.1981,
+        "grupos": 12,
+        "epocas": 52,
+        "segundos": 77.3
+      },
+      {
+        "quitar": 0.4,
+        "jaccard_val": 0.1995,
+        "grupos": 12,
+        "epocas": 58,
+        "segundos": 73.0
+      }
+    ],
+    "elegido": {
+      "quitar": 0.4
+    }
+  }
+}

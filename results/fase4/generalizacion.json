@@ -1,0 +1,207 @@
+{
+  "pocas_resenas": {
+    "prueba": {
+      "juegos": 12399,
+      "tags_por_juego": 13.5,
+      "jaccard_azar": 0.1093,
+      "jaccard_intra": 0.2139,
+      "jaccard_grupo_min": 0.1564,
+      "margen_mediano": 0.0764,
+      "ambiguas_pct": 10.0,
+      "grupo_mayor_pct": 9.9
+    },
+    "menos_de_10_resenas": {
+      "juegos": 46971,
+      "tags_por_juego": 12.5,
+      "jaccard_azar": 0.1199,
+      "jaccard_intra": 0.2178,
+      "jaccard_grupo_min": 0.1723,
+      "margen_mediano": 0.0685,
+      "ambiguas_pct": 11.3,
+      "grupo_mayor_pct": 14.1
+    },
+    "psi_tipologias": 0.0859,
+    "psi_tags": 0.0086,
+    "participacion_pct": [
+      {
+        "tipologia": 1,
+        "prueba": 9.9,
+        "nuevos": 14.1
+      },
+      {
+        "tipologia": 2,
+        "prueba": 7.5,
+        "nuevos": 4.2
+      },
+      {
+        "tipologia": 3,
+        "prueba": 8.1,
+        "nuevos": 5.9
+      },
+      {
+        "tipologia": 4,
+        "prueba": 9.4,
+        "nuevos": 7.0
+      },
+      {
+        "tipologia": 5,
+        "prueba": 2.3,
+        "nuevos": 3.2
+      },
+      {
+        "tipologia": 6,
+        "prueba": 8.5,
+        "nuevos": 9.1
+      },
+      {
+        "tipologia": 7,
+        "prueba": 6.0,
+        "nuevos": 6.5
+      },
+      {
+        "tipologia": 8,
+        "prueba": 7.7,
+        "nuevos": 8.4
+      },
+      {
+        "tipologia": 9,
+        "prueba": 6.8,
+        "nuevos": 5.6
+      },
+      {
+        "tipologia": 10,
+        "prueba": 8.4,
+        "nuevos": 10.6
+      },
+      {
+        "tipologia": 11,
+        "prueba": 4.2,
+        "nuevos": 3.5
+      },
+      {
+        "tipologia": 12,
+        "prueba": 6.0,
+        "nuevos": 9.3
+      },
+      {
+        "tipologia": 13,
+        "prueba": 7.7,
+        "nuevos": 5.1
+      },
+      {
+        "tipologia": 14,
+        "prueba": 7.5,
+        "nuevos": 7.5
+      }
+    ]
+  },
+  "subgrupos": {
+    "tipologia": "Multiplayer / Racing / Sports",
+    "juegos_prueba": 953,
+    "jaccard_sin_dividir": 0.1583,
+    "pruebas": [
+      {
+        "k": 2,
+        "jaccard": 0.1847,
+        "jaccard_nula": 0.1666,
+        "ari_min": 0.992,
+        "subgrupos": [
+          {
+            "nombre": "Racing / Sports / Arcade",
+            "juegos_prueba": 382,
+            "jaccard": 0.1798
+          },
+          {
+            "nombre": "Multiplayer / Local Multiplayer / PvP",
+            "juegos_prueba": 571,
+            "jaccard": 0.1879
+          }
+        ]
+      },
+      {
+        "k": 3,
+        "jaccard": 0.1944,
+        "jaccard_nula": 0.1749,
+        "ari_min": 1.0,
+        "subgrupos": [
+          {
+            "nombre": "Racing / Sports / Simulation",
+            "juegos_prueba": 323,
+            "jaccard": 0.1859
+          },
+          {
+            "nombre": "Multiplayer / PvP / Online Co-Op",
+            "juegos_prueba": 379,
+            "jaccard": 0.1819
+          },
+          {
+            "nombre": "Local Multiplayer / Local Co-Op / Multiplayer",
+            "juegos_prueba": 251,
+            "jaccard": 0.2243
+          }
+        ]
+      },
+      {
+        "k": 4,
+        "jaccard": 0.2035,
+        "jaccard_nula": 0.1793,
+        "ari_min": 0.998,
+        "subgrupos": [
+          {
+            "nombre": "Racing / Arcade / 3D",
+            "juegos_prueba": 134,
+            "jaccard": 0.2015
+          },
+          {
+            "nombre": "Multiplayer / PvP / Online Co-Op",
+            "juegos_prueba": 323,
+            "jaccard": 0.1835
+          },
+          {
+            "nombre": "Sports / Racing / Simulation",
+            "juegos_prueba": 265,
+            "jaccard": 0.2024
+          },
+          {
+            "nombre": "Local Multiplayer / Local Co-Op / Multiplayer",
+            "juegos_prueba": 231,
+            "jaccard": 0.2337
+          }
+        ]
+      },
+      {
+        "k": 5,
+        "jaccard": 0.2116,
+        "jaccard_nula": 0.1846,
+        "ari_min": 0.974,
+        "subgrupos": [
+          {
+            "nombre": "Multiplayer / PvP / Online Co-Op",
+            "juegos_prueba": 318,
+            "jaccard": 0.1855
+          },
+          {
+            "nombre": "Racing / Arcade / Action",
+            "juegos_prueba": 127,
+            "jaccard": 0.2022
+          },
+          {
+            "nombre": "Local Multiplayer / Multiplayer / PvP",
+            "juegos_prueba": 113,
+            "jaccard": 0.2406
+          },
+          {
+            "nombre": "Sports / Racing / Simulation",
+            "juegos_prueba": 237,
+            "jaccard": 0.2085
+          },
+          {
+            "nombre": "Local Co-Op / Local Multiplayer / Co-op",
+            "juegos_prueba": 158,
+            "jaccard": 0.2559
+          }
+        ]
+      }
+    ]
+  }
+}
