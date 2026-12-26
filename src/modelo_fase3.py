@@ -178,6 +178,7 @@ def final(k):
     dist = tp.distances(Tte, C)
     srt = np.sort(dist, 1)
     margin = srt[:, 1] - srt[:, 0]
+    # Al fijar el umbral en el percentil 10 de prueba, cerca del 10 % de ese conjunto queda ambiguo por diseño.
     thr = float(np.quantile(margin, .10))
     freq = np.stack([Xtr[km.labels_ == g].mean(0) for g in range(k)])
     names = name_groups(C, freq, vocab)

@@ -54,7 +54,8 @@ def formulario(n_per_group=None, total=30, seed=42):
         sub = df[df.cluster == g]
         if sub.empty:
             continue
-        # mitad juegos bien ubicados (margen alto) y mitad dudosos (margen bajo)
+        # Muestreamos ambos extremos del margen por tipología. La proporción final de casos
+        # ambiguos depende del sorteo y del umbral global que se aplica a la muestra.
         hi = sub.nlargest(20, 'margen').sample(min(per - per // 2, len(sub)), random_state=seed)
         lo = sub.nsmallest(20, 'margen').sample(min(per // 2, len(sub)), random_state=seed)
         picks.append(pd.concat([hi, lo]))

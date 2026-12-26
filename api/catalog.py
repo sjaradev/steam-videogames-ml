@@ -44,6 +44,7 @@ def normalize_name(value):
 
 @lru_cache(maxsize=1)
 def load_index(modified_ns):
+    # De los 82.649 juegos del modelo, el catálogo muestra 82.648 porque uno carece de nombre en el CSV.
     frame = pd.read_csv(INDEX).dropna(subset=['name'])
     return frame.assign(_search=frame.name.map(normalize_name))
 
